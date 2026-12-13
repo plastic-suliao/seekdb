@@ -1,0 +1,337 @@
+[
+  {
+    "query_id": "Q01",
+    "q": "数据库系统概念",
+    "category": "精确书名或作者",
+    "purpose": "区分末字近似的教材",
+    "base_intent_id": null,
+    "filters": {}
+  },
+  {
+    "query_id": "Q02",
+    "q": "我，机器人",
+    "category": "精确书名或作者",
+    "purpose": "含标点的短标题",
+    "base_intent_id": null,
+    "filters": {}
+  },
+  {
+    "query_id": "Q03",
+    "q": "嫌疑人X的献身",
+    "category": "精确书名或作者",
+    "purpose": "中西文混排题名",
+    "base_intent_id": null,
+    "filters": {}
+  },
+  {
+    "query_id": "Q04",
+    "q": "深度学习",
+    "category": "精确书名或作者",
+    "purpose": "短标题与长标题重叠",
+    "base_intent_id": null,
+    "filters": {}
+  },
+  {
+    "query_id": "Q05",
+    "q": "金庸",
+    "category": "精确书名或作者",
+    "purpose": "同作者多书",
+    "base_intent_id": null,
+    "filters": {}
+  },
+  {
+    "query_id": "Q06",
+    "q": "东野圭吾",
+    "category": "精确书名或作者",
+    "purpose": "作者跨类别召回",
+    "base_intent_id": null,
+    "filters": {}
+  },
+  {
+    "query_id": "Q07",
+    "q": "Henry F. Korth",
+    "category": "精确书名或作者",
+    "purpose": "英文合著者匹配",
+    "base_intent_id": null,
+    "filters": {}
+  },
+  {
+    "query_id": "Q08",
+    "q": "博物 · 2026年第2期",
+    "category": "精确书名或作者",
+    "purpose": "精确到单期",
+    "base_intent_id": null,
+    "filters": {
+      "material_type": "journal"
+    }
+  },
+  {
+    "query_id": "Q09",
+    "q": "数据库事务处理",
+    "category": "普通主题",
+    "purpose": "查找讲事务的教材",
+    "base_intent_id": "I01",
+    "filters": {}
+  },
+  {
+    "query_id": "Q10",
+    "q": "人工智能伦理题材的科幻小说",
+    "category": "普通主题",
+    "purpose": "区分伦理故事与技术书",
+    "base_intent_id": "I02",
+    "filters": {}
+  },
+  {
+    "query_id": "Q11",
+    "q": "介绍黑洞的科普书",
+    "category": "普通主题",
+    "purpose": "定位特定天体主题",
+    "base_intent_id": "I03",
+    "filters": {}
+  },
+  {
+    "query_id": "Q12",
+    "q": "写普通人逆境成长的修仙小说",
+    "category": "普通主题",
+    "purpose": "按人物起点与题材检索",
+    "base_intent_id": "I04",
+    "filters": {}
+  },
+  {
+    "query_id": "Q13",
+    "q": "如何用非指责的方式表达感受和需要",
+    "category": "普通主题",
+    "purpose": "匹配具体沟通方法",
+    "base_intent_id": "I05",
+    "filters": {}
+  },
+  {
+    "query_id": "Q14",
+    "q": "用代码实现神经网络的教程",
+    "category": "普通主题",
+    "purpose": "区分实践教程与理论书",
+    "base_intent_id": "I06",
+    "filters": {}
+  },
+  {
+    "query_id": "Q15",
+    "q": "描写阿富汗童年友情与救赎的小说",
+    "category": "普通主题",
+    "purpose": "从故事背景和人物关系找书",
+    "base_intent_id": "I07",
+    "filters": {}
+  },
+  {
+    "query_id": "Q16",
+    "q": "介绍软件开发的期刊",
+    "category": "普通主题",
+    "purpose": "按期刊方向召回多期",
+    "base_intent_id": "I08",
+    "filters": {
+      "material_type": "journal"
+    }
+  },
+  {
+    "query_id": "Q17",
+    "q": "一串数据库操作要么全成，要么全撤，这个去哪儿学？",
+    "category": "口语改写",
+    "purpose": "用原子性描述事务",
+    "base_intent_id": "I01",
+    "filters": {}
+  },
+  {
+    "query_id": "Q18",
+    "q": "想看那种写未来机器有了智能，人该怎么跟它们划道德界线的故事",
+    "category": "口语改写",
+    "purpose": "用伦理两难改写题材",
+    "base_intent_id": "I02",
+    "filters": {}
+  },
+  {
+    "query_id": "Q19",
+    "q": "连光都逃不出来的那种天体，有没有给外行看的书？",
+    "category": "口语改写",
+    "purpose": "用现象代替术语",
+    "base_intent_id": "I03",
+    "filters": {}
+  },
+  {
+    "query_id": "Q20",
+    "q": "有没有凡人一路吃苦慢慢修成仙的故事？",
+    "category": "口语改写",
+    "purpose": "口语描述修行成长",
+    "base_intent_id": "I04",
+    "filters": {}
+  },
+  {
+    "query_id": "Q21",
+    "q": "跟人说自己啥感受、想要啥，怎么开口才不像在怪人家？",
+    "category": "口语改写",
+    "purpose": "用冲突场景代替术语",
+    "base_intent_id": "I05",
+    "filters": {}
+  },
+  {
+    "query_id": "Q22",
+    "q": "神经网络光看公式太抽象了，想跟着敲代码跑起来",
+    "category": "口语改写",
+    "purpose": "从学习困难表达实践需求",
+    "base_intent_id": "I06",
+    "filters": {}
+  },
+  {
+    "query_id": "Q23",
+    "q": "想读个故事，讲阿富汗小时候的好朋友，长大了想弥补当年的错",
+    "category": "口语改写",
+    "purpose": "用情节代替主题词",
+    "base_intent_id": "I07",
+    "filters": {}
+  },
+  {
+    "query_id": "Q24",
+    "q": "平时写程序，想订点讲怎么做软件的杂志",
+    "category": "口语改写",
+    "purpose": "用职业场景表达订阅需求",
+    "base_intent_id": "I08",
+    "filters": {
+      "material_type": "journal"
+    }
+  },
+  {
+    "query_id": "Q25",
+    "q": "既讲 SQL 又讲并发控制的书",
+    "category": "复合条件",
+    "purpose": "AND 同书双主题",
+    "base_intent_id": null,
+    "filters": {}
+  },
+  {
+    "query_id": "Q26",
+    "q": "既是奇幻又带悬疑的小说",
+    "category": "复合条件",
+    "purpose": "AND 跨分类题材",
+    "base_intent_id": null,
+    "filters": {}
+  },
+  {
+    "query_id": "Q27",
+    "q": "武侠或者修仙小说",
+    "category": "复合条件",
+    "purpose": "OR 同大类子类型",
+    "base_intent_id": null,
+    "filters": {}
+  },
+  {
+    "query_id": "Q28",
+    "q": "想学 Python 或 JavaScript，任选一种入门就行",
+    "category": "复合条件",
+    "purpose": "OR 有一支缺藏",
+    "base_intent_id": null,
+    "filters": {}
+  },
+  {
+    "query_id": "Q29",
+    "q": "科幻小说，不要人工智能题材",
+    "category": "复合条件",
+    "purpose": "NOT 排除主题",
+    "base_intent_id": null,
+    "filters": {
+      "material_type": "book"
+    }
+  },
+  {
+    "query_id": "Q30",
+    "q": "东野圭吾的书，不要悬疑推理",
+    "category": "复合条件",
+    "purpose": "NOT 作者内排除",
+    "base_intent_id": null,
+    "filters": {}
+  },
+  {
+    "query_id": "Q31",
+    "q": "能借的科普或科幻杂志",
+    "category": "复合条件",
+    "purpose": "OR 与可借、期刊过滤",
+    "base_intent_id": null,
+    "filters": {
+      "material_type": "journal",
+      "available": "1"
+    }
+  },
+  {
+    "query_id": "Q32",
+    "q": "讲婚姻和阶层的爱情小说",
+    "category": "复合条件",
+    "purpose": "AND 限定外国文学",
+    "base_intent_id": null,
+    "filters": {
+      "category": "外国文学"
+    }
+  },
+  {
+    "query_id": "Q33",
+    "q": "罗",
+    "category": "模糊歧义",
+    "purpose": "单字多字段歧义",
+    "base_intent_id": null,
+    "filters": {}
+  },
+  {
+    "query_id": "Q34",
+    "q": "简史",
+    "category": "模糊歧义",
+    "purpose": "多个标题共享片段",
+    "base_intent_id": null,
+    "filters": {}
+  },
+  {
+    "query_id": "Q35",
+    "q": "雕",
+    "category": "模糊歧义",
+    "purpose": "单字系列名线索",
+    "base_intent_id": null,
+    "filters": {}
+  },
+  {
+    "query_id": "Q36",
+    "q": "机器",
+    "category": "模糊歧义",
+    "purpose": "术语与书名片段歧义",
+    "base_intent_id": null,
+    "filters": {}
+  },
+  {
+    "query_id": "Q37",
+    "q": "有没有海水缸养珊瑚的操作指南？",
+    "category": "无相关结果",
+    "purpose": "缺藏的实用主题",
+    "base_intent_id": null,
+    "filters": {}
+  },
+  {
+    "query_id": "Q38",
+    "q": "Rust 异步编程入门",
+    "category": "无相关结果",
+    "purpose": "相邻技术干扰",
+    "base_intent_id": null,
+    "filters": {}
+  },
+  {
+    "query_id": "Q39",
+    "q": "红楼梦的法语有声版",
+    "category": "无相关结果",
+    "purpose": "已有题名但版本缺藏",
+    "base_intent_id": null,
+    "filters": {}
+  },
+  {
+    "query_id": "Q40",
+    "q": "2026年第3期的科幻世界",
+    "category": "无相关结果",
+    "purpose": "已有刊名但期次缺藏",
+    "base_intent_id": null,
+    "filters": {
+      "material_type": "journal"
+    }
+  }
+]

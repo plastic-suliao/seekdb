@@ -1,0 +1,15 @@
+# Frozen inputs and results are hashed as raw bytes, including mixed line endings.
+evaluation/*.json -text
+evaluation/results/*.json -text
+# The final CRLF in this frozen file is a line ending, not trailing space.
+evaluation/validation_s22.json whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Sources recorded by the evaluation use LF on all platforms.
+/retrieval.py text eol=lf
+/semantic.py text eol=lf
+/query_logic.py text eol=lf
+/literal_match.py text eol=lf
+evaluation/*.py text eol=lf
+
+*.sh text eol=lf
+*.cmd text eol=crlf

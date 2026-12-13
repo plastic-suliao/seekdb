@@ -1,0 +1,22 @@
+{
+  "status": "待人工审核",
+  "applied": false,
+  "source": "validation_s22.json",
+  "source_sha256": "916b15536ed5cb66fe6fafefc3109409dc63a715bd14534ccaba5f277cc4f159",
+  "items": [
+    {
+      "query_id": "V01",
+      "q": "史",
+      "isbn": "9787115374965",
+      "title": "被讨厌的勇气",
+      "authors": [
+        "古贺史健",
+        "岸见一郎"
+      ],
+      "criterion": "题名或作者含史，霍金的书仅计一次。",
+      "evidence": "馆藏作者古贺史健的姓名含“史”，当前四项 Gold 未包含该 ISBN。",
+      "proposal": "人工核实后在下一版标注中补入，保留历史分数。",
+      "human_reviewed": false
+    }
+  ]
+}

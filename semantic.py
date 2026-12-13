@@ -1,7 +1,7 @@
 import os,threading,time,traceback
 from pathlib import Path
 from service import Problem
-from retrieval import interpret,accepts,Relevance
+from retrieval import interpret,accepts,Relevance,select,selection_mode
 
 class Semantic:
  def __init__(self,lib,client):
@@ -55,37 +55,50 @@ class Semantic:
    
    
    visible=self.lib.catalog(actor,category=category,available=available,material_type=material_type)
-   intent=interpret(query if not similar_id else '')
+   intent=interpret(query if not similar_id else '',visible=visible,category=category,
+                    available=available,material_type=material_type)
    books={b['id']:b for b in visible if accepts(b,intent)}
    result={'items':[],'query':query,'engine':'SeekDB HNSW + BM25','pending':self.status()['pending'],'filters':intent['labels'],
            'message':'未找到相关馆藏，请尝试其他关键词或调整分类。','suggestions':[]}
-   if not books:return result
+   result['unsupported']=intent['unsupported']
+   result['unparsed']=intent['unknown']
+   result['constraint_state']=intent['constraint_state']
+   if not books:
+    if intent['constraint_state']=='unknown':
+     result['message']='无法确认排除条件，请明确指定题材、作者或书名。'
+    if intent['unsupported']:
+     result['message']='馆藏未记录可核验的语言、版本或载体信息，无法确认：'+'、'.join(intent['unsupported'])
+    return result
    if similar_id:
     b=self.lib.book_detail(actor,similar_id);encoded=b['search_text']
-   else:encoded='为这个句子生成表示以用于检索相关文章：'+query
+   else:encoded='为这个句子生成表示以用于检索相关文章：'+intent['positive']
    vec=self.model.encode([encoded],normalize_embeddings=True,convert_to_numpy=True).astype('float32')[0].tolist()
    count=self.collection.count()
    if not count:return result
    conditions=[]
    if actor['role']!='admin':conditions.append({'public':{'$eq':1}})
    
-   categories=sorted({b['category_name'] for b in books.values()})
-   if category or intent['allowed'] is not None or intent['excluded']:conditions.append({'category':{'$in':categories}})
-   if material_type or intent['journal']:conditions.append({'material_type':{'$eq':material_type or 'journal'}})
+   if category:conditions.append({'category':{'$in':[category]}})
+   if material_type:conditions.append({'material_type':{'$eq':material_type}})
    kwargs={'where':{'$and':conditions} if len(conditions)>1 else conditions[0]} if conditions else {}
    results=self.collection.query(query_embeddings=vec,n_results=min(count,max(80,top_k*8)),include=['metadatas','distances'],**kwargs)
-   relevance=Relevance(query,list(books.values()),intent)
+   relevance=Relevance(query,list(books.values()),intent) if not similar_id else None
+   candidates=[]
    items=[]
    for i,book_id in enumerate(results['ids'][0]):
     b=books.get(book_id);meta=results['metadatas'][0][i]
     if not b or book_id==similar_id or b['indexed_revision']!=b['revision'] or int(meta.get('revision',-1))!=b['revision']:continue
     distance=float(results['distances'][0][i])
-    judged=relevance.evaluate(b,distance) if not similar_id else ((1-distance*distance/2),['内容主题相近']) if distance<=1.02 else None
-    if judged is None:continue
-    item=dict(b);item['distance']=distance;item['relevance_score']=judged[0];item['match_reasons']=judged[1];items.append(item)
-   items.sort(key=lambda b:(-b['relevance_score'],b['title']))
-   if items:
-    
+    if similar_id:
+     if distance<=1.02:
+      items.append(dict(b,distance=distance,relevance_score=1-distance*distance/2,match_reasons=['内容主题相近']))
+    else:
+     candidates.append(relevance.assess(b,distance))
+   if not similar_id:
+    selected,base_floor=select(candidates,selection_mode(intent))
+    items=[candidate.item() for candidate in selected[:top_k]]
+   elif items:
+    items.sort(key=lambda b:(-b['relevance_score'],b['title']))
     floor=items[0]['relevance_score']-.20
     items=[b for b in items if b['relevance_score']>=floor][:top_k]
    result['items']=items

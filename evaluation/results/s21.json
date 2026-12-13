@@ -1,0 +1,5565 @@
+{
+  "environment": {
+    "time": "2026-12-13T01:27:20.889439+08:00",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "commit": "b3165bac08aa80ee5e0d56c1bdd30112cbb786e1",
+    "branch": "feature/search-evaluation",
+    "status": "M retrieval.py\n M semantic.py\n M verify.py\n?? evaluation/\n?? query_logic.py",
+    "versions": {
+      "pyseekdb": "1.4.0.post1",
+      "pylibseekdb": "1.4.1.post3",
+      "PyMySQL": "1.1.2",
+      "sentence-transformers": "6.1.0",
+      "transformers": "5.24.1",
+      "torch": "2.15.0+cpu",
+      "numpy": "2.5.5"
+    },
+    "model": "bge-small-zh-v1.5",
+    "model_hashes": {
+      "special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+      "sentence_bert_config.json": "84e39fda68ccbff05bfa723ae9c0e70e23e2ec373b76e0f8c6e71af72a693cbf",
+      "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+      "config_sentence_transformers.json": "940d5f50db195fa6e5e6a4f122c095f77880de259d74b14a65779ed48bdd7c56",
+      "tokenizer.json": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26",
+      "modules.json": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf",
+      "config.json": "3853a7979202c348751b753e36f579c41d8da7d36af617d3d907e1fc9b441f2a",
+      "tokenizer_config.json": "e6f3b96db926a37d4039995fbf5ad17de158dfb8f6343d607e4dbaad18d75f5a",
+      "model.safetensors": "354763b9b1357bc9c44f62c6be2276321081ed2567773608c0d0785b61d5a026",
+      "1_Pooling/config.json": "aaa8861589f80c961a03cc86c7eeaef7605c1676b9ab55329d33a304738769c6"
+    }
+  },
+  "config": {
+    "role": "reader",
+    "backend": "seekdb",
+    "endpoint": "GET /api/search",
+    "default_k": 20,
+    "warmup_rounds": 1,
+    "measured_rounds": 3,
+    "diagnostic_rounds": 1,
+    "device": "cpu",
+    "threads": 1,
+    "distance": "l2",
+    "dimension": 512
+  },
+  "dataset": {
+    "status": "Agent 初标，待人工审核",
+    "id_field": "books.isbn",
+    "sha256": {
+      "queries.json": "ea4d1de4b1fa9a2c557f7d99a9568d365946ca75a1088e3d9ad4dbf8ee1e5c00",
+      "qrels.json": "391ca5cb1daffb16bf7bd09cb3360afb31a22d29aca0ba6b21fb246e507f94ee"
+    }
+  },
+  "index": {
+    "status": {
+      "ready": true,
+      "error": "",
+      "pending": 0,
+      "engine": "SeekDB HNSW / BGE-small-zh-v1.5 / 512维 / L2"
+    },
+    "vectors": 58,
+    "visible": 58,
+    "catalog": {
+      "9787115546081": {
+        "id": "362e0a6f1c565df3e84a7a8d",
+        "title": "Python编程：从入门到实践",
+        "authors": [
+          "Eric Matthes"
+        ],
+        "category_name": "计算机技术",
+        "material_type": "book",
+        "topics": "Python 编程 入门 项目 实践 初学者",
+        "summary": "本书从 Python 基础语法开始，通过列表、字典、函数、文件处理和异常等内容逐步构建编程能力，并以项目练习连接知识点。适合初学者建立动手习惯，也适合复习常用语言特性。",
+        "revision": 3,
+        "available": 4
+      },
+      "CAT-0079": {
+        "id": "a55e114f5c33dea7fd96b04a",
+        "title": "万物简史",
+        "authors": [
+          "比尔·布莱森"
+        ],
+        "category_name": "自然科学",
+        "material_type": "book",
+        "topics": "科普 科学史 自然 地球 生命",
+        "summary": "本书以通俗叙述串联宇宙、地球、生命和科学发现，说明许多日常认识背后的探索过程。内容兼顾科学史与自然知识，适合希望建立整体科学图景、了解重要发现来龙去脉的读者。",
+        "revision": 3,
+        "available": 3
+      },
+      "9787536692930": {
+        "id": "30beccf04bb17b8a97d75046",
+        "title": "三体",
+        "authors": [
+          "刘慈欣"
+        ],
+        "category_name": "科幻文学",
+        "material_type": "book",
+        "topics": "宇宙 文明 科学 社会 未来 科幻",
+        "summary": "作品从一段特殊历史经历引出人类与外星文明的接触，逐步展开科学探索、社会反应和文明存续问题。情节跨越个人命运与宏观历史，适合想读硬科幻、宇宙文明、科技选择及未来社会议题的读者。",
+        "revision": 3,
+        "available": 3
+      },
+      "CAT-0029": {
+        "id": "4b91568b23e2dbec2dcc1d9c",
+        "title": "三国演义",
+        "authors": [
+          "罗贯中"
+        ],
+        "category_name": "中国文学",
+        "material_type": "book",
+        "topics": "名著 经典 古典 历史 小说 战争 四大名著 中国古典名著 谋略 人物群像",
+        "summary": "小说以东汉末年至三国鼎立为历史背景，通过战争、联盟和人物抉择描绘政权更替。作品适合关注历史演义、军事谋略、群雄关系和传统叙事的读者，也可用于观察文学如何重塑历史人物。",
+        "revision": 3,
+        "available": 4
+      },
+      "CAT-0055": {
+        "id": "ba9f68118ade53ae47dc3585",
+        "title": "东方快车谋杀案",
+        "authors": [
+          "阿加莎·克里斯蒂"
+        ],
+        "category_name": "悬疑推理",
+        "material_type": "book",
+        "topics": "悬疑 推理 侦探 小说 密室 犯罪 证词 本格",
+        "summary": "暴风雪让东方快车停在途中，车厢中的乘客与一桩命案形成封闭调查场景。波洛逐一核对证词和关系，揭开线索之间的矛盾，适合喜欢本格推理、群像嫌疑人和公平谜题的读者。",
+        "revision": 3,
+        "available": 3
+      },
+      "9787108000660": {
+        "id": "6d156dda96ac3c12d7f4eaf6",
+        "title": "乡土中国",
+        "authors": [
+          "费孝通"
+        ],
+        "category_name": "历史社会",
+        "material_type": "book",
+        "topics": "社会学 乡村 中国 文化 社会关系 礼治",
+        "summary": "费孝通从乡村社会关系和生活结构出发，分析差序格局、礼治秩序、家族伦理及城乡联系等概念。文章帮助读者理解传统社会组织方式及其文化背景，适合社会学入门、乡村研究和中国社会文化课程阅读。",
+        "revision": 3,
+        "available": 3
+      },
+      "9787121407390": {
+        "id": "f52696c2e9e75b17fbd47db8",
+        "title": "人工智能：一种现代的方法",
+        "authors": [
+          "Peter Norvig",
+          "Stuart Russell"
+        ],
+        "category_name": "人工智能",
+        "material_type": "book",
+        "topics": "人工智能 教材 搜索 推理 规划 智能体",
+        "summary": "本书从智能体和问题求解出发，系统介绍搜索、知识表示、逻辑推理、规划、机器学习和决策等人工智能基础内容。它侧重理论框架和方法比较，适合希望全面理解人工智能概念、算法类别及其应用边界的课程学习者。",
+        "revision": 3,
+        "available": 2
+      },
+      "9787508634158": {
+        "id": "b1b48174ea412a296a18efb0",
+        "title": "人类简史",
+        "authors": [
+          "尤瓦尔·赫拉利"
+        ],
+        "category_name": "历史社会",
+        "material_type": "book",
+        "topics": "历史 人类 文明 社会 文化 制度",
+        "summary": "本书从认知革命、农业革命和科学革命等历史转折出发，讨论人类如何形成大规模合作、社会制度和共同信念。适合希望从宏观视角了解人类文明变迁并思考历史与现代社会联系的读者。",
+        "revision": 3,
+        "available": 4
+      },
+      "CAT-0009": {
+        "id": "77d3f40b08346add8f4583d3",
+        "title": "仙逆",
+        "authors": [
+          "耳根"
+        ],
+        "category_name": "幻想小说",
+        "material_type": "book",
+        "topics": "仙侠 修仙 小说 成长 命运 平凡 逆境 奋斗 崛起",
+        "summary": "王林由平凡起步，在修行、离别和命运考验中不断改变自己对力量与人生的理解。作品既写修炼体系和冒险，也写选择带来的代价，适合想读主角从弱小走向强大、经历挫折后持续前行的仙侠小说。",
+        "revision": 3,
+        "available": 2
+      },
+      "9787544291170": {
+        "id": "31d652265370927e43a4abca",
+        "title": "仿生人会梦见电子羊吗？",
+        "authors": [
+          "菲利普·迪克"
+        ],
+        "category_name": "科幻文学",
+        "material_type": "book",
+        "topics": "仿生人 人工智能 身份 伦理 未来 科幻 同理心",
+        "summary": "菲利普·迪克描写灾后地球上人类与仿生人的边界，并通过赏金猎人的追踪任务讨论同理心、身份和生命价值。作品把未来城市、科技控制和个人判断交织起来，适合关注人工智能伦理、仿生人以及人性问题的科幻读者。",
+        "revision": 3,
+        "available": 2
+      },
+      "CAT-0065": {
+        "id": "5e56d4c297c40aff3799f1d1",
+        "title": "何以笙箫默",
+        "authors": [
+          "顾漫"
+        ],
+        "category_name": "中国文学",
+        "material_type": "book",
+        "topics": "言情 爱情 小说 都市 重逢 中国文学",
+        "summary": "赵默笙与何以琛在多年分别后重逢，过去的误会和当下的选择逐渐交织。小说围绕等待、信任和关系修复展开，适合喜欢都市爱情、人物重逢及情感成长故事的读者。",
+        "revision": 3,
+        "available": 4
+      },
+      "CAT-0042": {
+        "id": "7784d23a59b974eec84fc94a",
+        "title": "傲慢与偏见",
+        "authors": [
+          "简·奥斯汀"
+        ],
+        "category_name": "外国文学",
+        "material_type": "book",
+        "topics": "名著 经典 小说 爱情 婚姻 外国文学 阶层 女性成长",
+        "summary": "小说围绕伊丽莎白与达西从误解到理解的关系变化，描写家庭处境、阶层观念和婚姻选择。作品以机智对话观察人物判断和社会礼俗，适合喜欢古典爱情小说、女性成长和社会讽刺的读者。",
+        "revision": 3,
+        "available": 2
+      },
+      "9787573500610": {
+        "id": "b94074d3be6944ca91991cb7",
+        "title": "克拉拉与太阳",
+        "authors": [
+          "石黑一雄"
+        ],
+        "category_name": "科幻文学",
+        "material_type": "book",
+        "topics": "人工智能 情感 陪伴 未来社会 文学 科幻 孤独 成长 身份 伦理",
+        "summary": "人工智能伙伴克拉拉从观察者的视角理解家庭关系、孤独和成长，并尝试辨认人类情感与陪伴的意义。小说通过她与少女乔西的相处，讨论技术替代、身份差异和人与机器之间的信任，适合关注人工智能伦理与温和科幻叙事的读者。",
+        "revision": 3,
+        "available": 2
+      },
+      "CAT-0007": {
+        "id": "6efe65422c2c1c3f829ec1d5",
+        "title": "凡人修仙传",
+        "authors": [
+          "忘语"
+        ],
+        "category_name": "幻想小说",
+        "material_type": "book",
+        "topics": "仙侠 修仙 小说 修炼 成长 平凡 奋斗 逆境",
+        "summary": "韩立出身平凡，凭谨慎、耐心和持续学习进入修仙世界。他在资源有限、风险重重的环境中逐步积累能力，故事着重写普通人如何判断机会、规避风险并坚持自己的目标，适合喜欢慢热修炼与成长过程的读者。",
+        "revision": 3,
+        "available": 3
+      },
+      "9787115614025": {
+        "id": "72a6a1909553e8684efae455",
+        "title": "动手学深度学习",
+        "authors": [
+          "李沐",
+          "阿斯顿·张"
+        ],
+        "category_name": "人工智能",
+        "material_type": "book",
+        "topics": "深度学习 实践 代码 神经网络 自然语言处理 人工智能",
+        "summary": "本书以可运行代码讲解神经网络、卷积网络、循环网络、注意力机制及计算机视觉和自然语言处理应用。读者可以边读边实现模型，观察训练过程并理解参数变化，适合希望通过实践学习深度学习的初学者。",
+        "revision": 3,
+        "available": 3
+      },
+      "JNL-008-2026-01": {
+        "id": "0c880951ce6f2604f4faa805",
+        "title": "博物 · 2026年第1期",
+        "authors": [
+          "博物编辑部"
+        ],
+        "category_name": "科普期刊",
+        "material_type": "journal",
+        "topics": "科普 杂志 自然 生物 博物",
+        "summary": "博物的分期馆藏，内容方向为科普、杂志、自然、生物、博物。本记录按单期登记与借还，期次为2026年第1期。",
+        "revision": 2,
+        "available": 2
+      },
+      "JNL-008-2026-02": {
+        "id": "958e2c29ffac0c1c5c79f922",
+        "title": "博物 · 2026年第2期",
+        "authors": [
+          "博物编辑部"
+        ],
+        "category_name": "科普期刊",
+        "material_type": "journal",
+        "topics": "科普 杂志 自然 生物 博物",
+        "summary": "博物的分期馆藏，内容方向为科普、杂志、自然、生物、博物。本记录按单期登记与借还，期次为2026年第2期。",
+        "revision": 2,
+        "available": 2
+      },
+      "CAT-0017": {
+        "id": "0574125f06cb81dbc582ca92",
+        "title": "哈利·波特与魔法石",
+        "authors": [
+          "J.K.罗琳"
+        ],
+        "category_name": "幻想小说",
+        "material_type": "book",
+        "topics": "奇幻 小说 魔法 校园 少年 友情 少年成长",
+        "summary": "哈利进入霍格沃茨后结识伙伴、学习魔法并逐步发现校园秘密，成长经历与冒险主线交织。适合喜欢魔法世界、校园生活、友情合作和少年成长故事的读者，也适合关注奇幻冒险的读者。",
+        "revision": 3,
+        "available": 4
+      },
+      "CAT-0034": {
+        "id": "ba95eda3e61a55279383f9bd",
+        "title": "围城",
+        "authors": [
+          "钱锺书"
+        ],
+        "category_name": "中国文学",
+        "material_type": "book",
+        "topics": "名著 经典 现代 小说 讽刺 婚姻 中国文学 知识分子",
+        "summary": "小说通过方鸿渐的求学、工作、婚恋和社交经历，以幽默讽刺观察知识分子生活及社会关系。人物在选择与期待之间反复摇摆，适合关注现代文学、婚姻议题和语言讽刺的读者。",
+        "revision": 3,
+        "available": 3
+      },
+      "CAT-0057": {
+        "id": "0bbd4561dfd38d6d4c5fa8e7",
+        "title": "嫌疑人X的献身",
+        "authors": [
+          "东野圭吾"
+        ],
+        "category_name": "悬疑推理",
+        "material_type": "book",
+        "topics": "悬疑 推理 小说 犯罪 人性 逻辑 数学 情感",
+        "summary": "一桩案件把数学教师与物理学家联系起来，调查过程围绕证据、逻辑推演和人物关系展开。小说既提供推理谜题，也讨论情感与牺牲，适合喜欢本格推理和缜密布局的读者。",
+        "revision": 3,
+        "available": 2
+      },
+      "CAT-0011": {
+        "id": "c8406defed5be4b6c81fa547",
+        "title": "射雕英雄传",
+        "authors": [
+          "金庸"
+        ],
+        "category_name": "幻想小说",
+        "material_type": "book",
+        "topics": "武侠 小说 江湖 侠义 经典 成长 奋斗 选择",
+        "summary": "郭靖在成长过程中经历师承、江湖历练与家国冲突，黄蓉则以机敏和判断参与其中。小说把个人成长、友情爱情与侠义责任放在南宋背景下展开，适合喜欢传统武侠、人物成长和群像故事的读者。",
+        "revision": 3,
+        "available": 4
+      },
+      "9787020042494": {
+        "id": "da4f701fb4133acf7cee5bc8",
+        "title": "平凡的世界",
+        "authors": [
+          "路遥"
+        ],
+        "category_name": "中国文学",
+        "material_type": "book",
+        "topics": "中国文学 奋斗 成长 社会 小说 现实 逆境",
+        "summary": "作品以孙少安、孙少平等人的生活经历为线索，描写城乡变化背景下的劳动、求学、家庭和个人选择。小说关注普通人如何面对资源限制并争取成长，适合想读奋斗经历、青年成长和现实生活的读者。",
+        "revision": 3,
+        "available": 3
+      },
+      "CAT-0066": {
+        "id": "b2bd2534229942b05d2084a3",
+        "title": "微微一笑很倾城",
+        "authors": [
+          "顾漫"
+        ],
+        "category_name": "中国文学",
+        "material_type": "book",
+        "topics": "言情 爱情 小说 校园 青春 中国文学 网络游戏",
+        "summary": "贝微微与肖奈从校园相识并因网络游戏产生交集，故事交替呈现大学生活、团队合作和感情发展。作品基调轻松，适合喜欢校园爱情、网络游戏背景和青年成长题材的读者。",
+        "revision": 3,
+        "available": 2
+      },
+      "9787508649347": {
+        "id": "7517f6ea479b73fdc2727fbf",
+        "title": "思考，快与慢",
+        "authors": [
+          "丹尼尔·卡尼曼"
+        ],
+        "category_name": "心理成长",
+        "material_type": "book",
+        "topics": "心理学 决策 判断偏差 思考 认知 风险",
+        "summary": "卡尼曼结合心理学实验讨论快速直觉和审慎推理两种思考方式，说明判断偏差、风险感知和决策习惯如何影响日常选择。读者可以据此观察自己如何评估证据与概率，适合关注认知心理、行为决策和理性判断的读者。",
+        "revision": 3,
+        "available": 2
+      },
+      "9787532776774": {
+        "id": "176ba256bf1234157955941e",
+        "title": "我，机器人",
+        "authors": [
+          "艾萨克·阿西莫夫"
+        ],
+        "category_name": "科幻文学",
+        "material_type": "book",
+        "topics": "人工智能 机器人 伦理 未来社会 科幻小说",
+        "summary": "一组机器人故事通过不同情境讨论机器行为、人工智能规则与人类判断之间的关系。故事既有推理和想象，也提出技术依赖、责任边界与伦理冲突等问题，适合关注机器人、人工智能和科技社会影响的科幻读者。",
+        "revision": 3,
+        "available": 3
+      },
+      "9787111407010": {
+        "id": "1f1255028ec2aeb00d5acffe",
+        "title": "数据库系统概念",
+        "authors": [
+          "Abraham Silberschatz",
+          "Henry F. Korth"
+        ],
+        "category_name": "计算机技术",
+        "material_type": "book",
+        "topics": "数据库 SQL ER图 事务 索引 并发 恢复",
+        "summary": "本书系统讨论关系模型、SQL、实体联系设计、索引、事务处理和并发控制，并延伸到查询优化与恢复。适合需要深入理解数据库原理、比较设计方案并练习关系数据库建模的读者。",
+        "revision": 3,
+        "available": 4
+      },
+      "9787040406641": {
+        "id": "d3d9ac3f68d5ee694034736d",
+        "title": "数据库系统概论",
+        "authors": [
+          "王珊",
+          "萨师煊"
+        ],
+        "category_name": "计算机技术",
+        "material_type": "book",
+        "topics": "数据库 入门 SQL 关系代数 规范化 本科 关系模型 事务",
+        "summary": "本书从数据模型和关系数据库基础讲起，逐步介绍 SQL、关系规范化、数据库设计、事务与安全性。章节适合课程学习和概念复习，可帮助读者把表结构、查询语句和数据一致性问题联系起来。",
+        "revision": 3,
+        "available": 4
+      },
+      "CAT-0001": {
+        "id": "d1894ef14db6b7a9312a86d6",
+        "title": "斗破苍穹",
+        "authors": [
+          "天蚕土豆"
+        ],
+        "category_name": "幻想小说",
+        "material_type": "book",
+        "topics": "玄幻 小说 斗气 成长 热血 逆境 逆袭 奋斗 崛起 升级",
+        "summary": "萧炎从失去修炼能力、遭遇退婚和家族压力开始，重新寻找成长路径。他在药老指导下学习炼药、结识伙伴并面对更强对手。故事围绕自我证明、长期积累和逆境中的选择展开，适合想读热血升级、从低谷成长到强者的玄幻小说。",
+        "revision": 3,
+        "available": 3
+      },
+      "CAT-0002": {
+        "id": "1e62d0e764fb5baee6ece2e3",
+        "title": "斗罗大陆",
+        "authors": [
+          "唐家三少"
+        ],
+        "category_name": "幻想小说",
+        "material_type": "book",
+        "topics": "玄幻 小说 武魂 冒险 成长 伙伴 团队 奋斗",
+        "summary": "唐三来到以武魂和魂师修炼为核心的世界，从求学、组队历练到参与更大的冲突，逐步建立能力与信任。小说写个人成长、伙伴协作和责任选择，适合喜欢学院冒险、团队成长和奇幻战斗的读者。",
+        "revision": 3,
+        "available": 4
+      },
+      "CAT-0056": {
+        "id": "aaf1bc18a93affe5e0c4b213",
+        "title": "无人生还",
+        "authors": [
+          "阿加莎·克里斯蒂"
+        ],
+        "category_name": "悬疑推理",
+        "material_type": "book",
+        "topics": "悬疑 推理 小说 孤岛 犯罪 密室 心理",
+        "summary": "一群互不熟悉的人受邀来到孤岛，随着危险接连发生，众人开始怀疑彼此并寻找生存办法。小说以有限场景和递进线索营造悬念，适合关注密室结构、心理变化和封闭环境推理的读者。",
+        "revision": 3,
+        "available": 4
+      },
+      "CAT-0078": {
+        "id": "6a9d03e2fc7544cecd2fc2ff",
+        "title": "时间简史",
+        "authors": [
+          "史蒂芬·霍金"
+        ],
+        "category_name": "自然科学",
+        "material_type": "book",
+        "topics": "科普 物理 宇宙 黑洞 时间",
+        "summary": "本书面向一般读者介绍宇宙起源、时空、黑洞和现代物理学中的重要问题。它以问题为线索解释科学家如何建立宇宙模型，适合希望理解基础宇宙学概念、拓展科学视野的读者。",
+        "revision": 3,
+        "available": 2
+      },
+      "9787508647357": {
+        "id": "df66734905c5927196d26632",
+        "title": "未来简史",
+        "authors": [
+          "尤瓦尔·赫拉利"
+        ],
+        "category_name": "历史社会",
+        "material_type": "book",
+        "topics": "未来 人工智能 社会 大数据 非虚构 科技 伦理",
+        "summary": "本书讨论生物技术、人工智能和数据技术可能带来的社会变化，关注技术发展与人类目标、权力结构和日常生活的关系。适合关注科技伦理、人工智能影响和未来社会议题的读者。",
+        "revision": 3,
+        "available": 3
+      },
+      "9787302423287": {
+        "id": "c30b14f42245d37796f2f8a9",
+        "title": "机器学习",
+        "authors": [
+          "周志华"
+        ],
+        "category_name": "人工智能",
+        "material_type": "book",
+        "topics": "机器学习 算法 分类 聚类 模型评估 人工智能",
+        "summary": "本书介绍监督学习、决策树、支持向量机、神经网络、聚类和模型评估等经典方法，并讨论算法适用条件。适合具备基础数学知识、希望系统理解机器学习原理和常用模型的读者。",
+        "revision": 3,
+        "available": 3
+      },
+      "CAT-0030": {
+        "id": "9da5d8f226945dda709fde94",
+        "title": "水浒传",
+        "authors": [
+          "施耐庵"
+        ],
+        "category_name": "中国文学",
+        "material_type": "book",
+        "topics": "名著 经典 古典 小说 江湖 群像 四大名著 中国古典名著 社会 义气",
+        "summary": "作品围绕梁山人物的聚散经历展开，描写个人遭遇、官府秩序和群体反抗之间的冲突。众多人物各有性格与选择，适合关注古典小说群像、江湖义气和社会处境的读者。",
+        "revision": 3,
+        "available": 2
+      },
+      "9787536693968": {
+        "id": "147e590039b3a52e1ec89510",
+        "title": "活着",
+        "authors": [
+          "余华"
+        ],
+        "category_name": "中国文学",
+        "material_type": "book",
+        "topics": "中国文学 小说 生命 家庭 人生 苦难 坚韧",
+        "summary": "小说通过福贵一生的经历呈现家庭变故、时代变化和普通人的生存处境。叙事关注人在失去与困境中的选择，也呈现亲情、苦难和生命韧性，适合希望阅读现实题材与人生经验的读者。",
+        "revision": 3,
+        "available": 4
+      },
+      "9787115461476": {
+        "id": "ec7a2f06e819eb291638ffce",
+        "title": "深度学习",
+        "authors": [
+          "Aaron Courville",
+          "Ian Goodfellow",
+          "Yoshua Bengio"
+        ],
+        "category_name": "人工智能",
+        "material_type": "book",
+        "topics": "深度学习 神经网络 数学 卷积 优化 人工智能 模型",
+        "summary": "本书从数学基础逐步进入神经网络、优化、卷积网络、序列模型等内容，帮助读者理解深度学习模型的组成与训练思路。适合有一定线性代数和概率基础、需要深入学习神经网络的读者。",
+        "revision": 3,
+        "available": 2
+      },
+      "CAT-0064": {
+        "id": "fdb9ba559dc7b19c2e96113c",
+        "title": "琅琊榜",
+        "authors": [
+          "海宴"
+        ],
+        "category_name": "历史社会",
+        "material_type": "book",
+        "topics": "历史 架空 小说 谋略 朝堂 复仇",
+        "summary": "梅长苏以新的身份回到朝堂，在复杂的皇族和官员关系中推进旧案调查与政治布局。故事围绕信任、选择和责任展开，结合历史架空、谋略和人物关系，适合喜欢权谋故事、群像和复仇线索的读者。",
+        "revision": 3,
+        "available": 3
+      },
+      "9787544253994": {
+        "id": "5ecf78f727947055b0d4546c",
+        "title": "百年孤独",
+        "authors": [
+          "加西亚·马尔克斯"
+        ],
+        "category_name": "外国文学",
+        "material_type": "book",
+        "topics": "外国文学 家族 魔幻现实主义 历史 小说",
+        "summary": "小说围绕布恩迪亚家族数代人的兴衰展开，将个人关系、地方历史和社会变迁交织在马孔多的叙事空间中。作品以魔幻现实主义风格处理记忆、孤独与循环，适合喜欢家族史和文学象征的读者。",
+        "revision": 3,
+        "available": 2
+      },
+      "CAT-0012": {
+        "id": "3988fe195291edadda28b60c",
+        "title": "神雕侠侣",
+        "authors": [
+          "金庸"
+        ],
+        "category_name": "幻想小说",
+        "material_type": "book",
+        "topics": "武侠 小说 江湖 爱情 经典 成长 逆境 坚持 情感",
+        "summary": "杨过在身世、师承和江湖偏见中寻找自己的位置，并与小龙女共同面对门派规矩和时代冲突。小说以感情经历串联成长与侠义选择，适合关注人物关系、个人坚持和传统武侠世界的读者。",
+        "revision": 3,
+        "available": 2
+      },
+      "CAT-0054": {
+        "id": "34a43ed52e6dbd35e59675be",
+        "title": "福尔摩斯探案集",
+        "authors": [
+          "阿瑟·柯南·道尔"
+        ],
+        "category_name": "悬疑推理",
+        "material_type": "book",
+        "topics": "悬疑 推理 侦探 小说 案件 犯罪 证据 逻辑",
+        "summary": "侦探福尔摩斯与华生通过现场观察、证词比较和逻辑推断调查不同案件，故事强调细节如何转化为证据。选集适合喜欢解谜、犯罪调查和搭档叙事的读者，也能帮助读者比较不同案件中的推理线索。",
+        "revision": 3,
+        "available": 2
+      },
+      "JNL-006-2026-01": {
+        "id": "5252b1b5aac0d2d26dd92beb",
+        "title": "科幻世界 · 2026年第1期",
+        "authors": [
+          "科幻世界编辑部"
+        ],
+        "category_name": "科幻期刊",
+        "material_type": "journal",
+        "topics": "科幻 杂志 小说 未来 想象",
+        "summary": "科幻世界的分期馆藏，内容方向为科幻、杂志、小说、未来、想象。本记录按单期登记与借还，期次为2026年第1期。",
+        "revision": 2,
+        "available": 2
+      },
+      "JNL-006-2026-02": {
+        "id": "4ef06ff751f87d84bccf5e13",
+        "title": "科幻世界 · 2026年第2期",
+        "authors": [
+          "科幻世界编辑部"
+        ],
+        "category_name": "科幻期刊",
+        "material_type": "journal",
+        "topics": "科幻 杂志 小说 未来 想象",
+        "summary": "科幻世界的分期馆藏，内容方向为科幻、杂志、小说、未来、想象。本记录按单期登记与借还，期次为2026年第2期。",
+        "revision": 2,
+        "available": 2
+      },
+      "JNL-013-2026-01": {
+        "id": "41b7bcd11b0aa6dca7aa8ce6",
+        "title": "程序员 · 2026年第1期",
+        "authors": [
+          "程序员编辑部"
+        ],
+        "category_name": "计算机期刊",
+        "material_type": "journal",
+        "topics": "计算机 杂志 编程 技术 软件开发",
+        "summary": "程序员的分期馆藏，内容方向为计算机、杂志、编程、技术、软件开发。本记录按单期登记与借还，期次为2026年第1期。",
+        "revision": 2,
+        "available": 2
+      },
+      "JNL-013-2026-02": {
+        "id": "93df19cb5e90e9b825aa3ac5",
+        "title": "程序员 · 2026年第2期",
+        "authors": [
+          "程序员编辑部"
+        ],
+        "category_name": "计算机期刊",
+        "material_type": "journal",
+        "topics": "计算机 杂志 编程 技术 软件开发",
+        "summary": "程序员的分期馆藏，内容方向为计算机、杂志、编程、技术、软件开发。本记录按单期登记与借还，期次为2026年第2期。",
+        "revision": 2,
+        "available": 2
+      },
+      "9787111213826": {
+        "id": "5d98df63769a1cbdfd69f091",
+        "title": "算法导论",
+        "authors": [
+          "Thomas H. Cormen"
+        ],
+        "category_name": "计算机技术",
+        "material_type": "book",
+        "topics": "算法 数据结构 动态规划 图论 复杂度 计算机",
+        "summary": "本书系统介绍算法设计与分析，涵盖排序、数据结构、图算法、动态规划、贪心策略和复杂度分析，并解释如何证明算法正确。适合计算机专业学生和程序开发者建立算法基础、练习问题建模与性能分析。",
+        "revision": 3,
+        "available": 3
+      },
+      "CAT-0027": {
+        "id": "2c22a5c3a31a015c28df9fd3",
+        "title": "红楼梦",
+        "authors": [
+          "曹雪芹"
+        ],
+        "category_name": "中国文学",
+        "material_type": "book",
+        "topics": "名著 经典 古典 小说 家族 爱情 四大名著 中国古典名著 人物群像 情感 礼法",
+        "summary": "小说以贾府兴衰为背景，通过宝玉、黛玉、宝钗等人物的关系与日常生活，呈现家族制度、情感选择和社会礼法之间的张力。适合关注古典小说人物群像、家族生活和传统文化的读者。",
+        "revision": 3,
+        "available": 2
+      },
+      "9787115428028": {
+        "id": "ca4966c493e7c8b537172b6f",
+        "title": "统计学习方法",
+        "authors": [
+          "李航"
+        ],
+        "category_name": "人工智能",
+        "material_type": "book",
+        "topics": "统计学习 概率 数学 分类 模型 算法",
+        "summary": "本书围绕统计学习框架介绍感知机、朴素贝叶斯、决策树、支持向量机、提升方法、隐马尔可夫模型和条件随机场等算法。内容包含模型假设、推导和训练过程，适合具备概率基础、希望理解机器学习数学原理的读者。",
+        "revision": 3,
+        "available": 2
+      },
+      "9787115374965": {
+        "id": "582e6b79c3044dec4892053f",
+        "title": "被讨厌的勇气",
+        "authors": [
+          "古贺史健",
+          "岸见一郎"
+        ],
+        "category_name": "心理成长",
+        "material_type": "book",
+        "topics": "心理学 人际关系 自我成长 评价 勇气 沟通",
+        "summary": "作者以对话方式介绍阿德勒心理学，围绕自我接纳、课题分离和人际关系展开讨论。内容适合希望梳理他人评价与自我选择关系、改善沟通方式并理解心理学通俗观点的读者。",
+        "revision": 3,
+        "available": 3
+      },
+      "CAT-0028": {
+        "id": "617a42a45509e54d0910501e",
+        "title": "西游记",
+        "authors": [
+          "吴承恩"
+        ],
+        "category_name": "中国文学",
+        "material_type": "book",
+        "topics": "名著 经典 古典 小说 神话 冒险 四大名著 中国古典名著 团队 成长",
+        "summary": "唐僧师徒踏上西行取经之路，沿途的妖怪、考验和伙伴冲突构成连续冒险。小说融合神话想象、人物成长和讽喻意味，适合喜欢古典神魔故事、团队历险及传统文学的读者。",
+        "revision": 3,
+        "available": 3
+      },
+      "9787544270878": {
+        "id": "8655d5e1868ddfc94a113d1a",
+        "title": "解忧杂货店",
+        "authors": [
+          "东野圭吾"
+        ],
+        "category_name": "外国文学",
+        "material_type": "book",
+        "topics": "外国文学 温暖 治愈 人生 选择 小说 人际关系",
+        "summary": "不同人物把困惑写进一家杂货店并收到回信，多个年代的经历由此相连。小说以选择、责任和人与人之间的理解为主线，适合喜欢温暖叙事、生活困惑和多人物故事的读者。",
+        "revision": 3,
+        "available": 3
+      },
+      "CAT-0006": {
+        "id": "2df593df4f21d3b60b056361",
+        "title": "诡秘之主",
+        "authors": [
+          "爱潜水的乌贼"
+        ],
+        "category_name": "幻想小说",
+        "material_type": "book",
+        "topics": "奇幻 小说 蒸汽 神秘 冒险 悬疑 成长",
+        "summary": "故事从蒸汽时代城市中的超凡事件展开，主人公克莱恩在调查线索、结识同伴和接触神秘力量的过程中逐步认识世界规则。作品融合悬疑、历史想象和奇幻冒险，适合喜欢层层揭谜、世界观探索和角色成长的读者。",
+        "revision": 3,
+        "available": 2
+      },
+      "JNL-001-2026-01": {
+        "id": "4bac2c464e146eaaab4bbb5a",
+        "title": "读者 · 2026年第1期",
+        "authors": [
+          "读者编辑部"
+        ],
+        "category_name": "文学期刊",
+        "material_type": "journal",
+        "topics": "文学 杂志 散文 随笔 生活",
+        "summary": "读者的分期馆藏，内容方向为文学、杂志、散文、随笔、生活。本记录按单期登记与借还，期次为2026年第1期。",
+        "revision": 2,
+        "available": 2
+      },
+      "JNL-001-2026-02": {
+        "id": "416483786a8023c1156eebad",
+        "title": "读者 · 2026年第2期",
+        "authors": [
+          "读者编辑部"
+        ],
+        "category_name": "文学期刊",
+        "material_type": "journal",
+        "topics": "文学 杂志 散文 随笔 生活",
+        "summary": "读者的分期馆藏，内容方向为文学、杂志、散文、随笔、生活。本记录按单期登记与借还，期次为2026年第2期。",
+        "revision": 2,
+        "available": 2
+      },
+      "CAT-0041": {
+        "id": "fbb4a96822e8d7fa06dc4702",
+        "title": "追风筝的人",
+        "authors": [
+          "卡勒德·胡赛尼"
+        ],
+        "category_name": "外国文学",
+        "material_type": "book",
+        "topics": "小说 友情 救赎 成长 外国文学 阿富汗",
+        "summary": "小说通过阿米尔与哈桑从童年到成年的人生经历，描写友情、背叛、愧疚和弥补。故事连接阿富汗社会变化与个人选择，关注责任和救赎，适合希望阅读人物成长、跨文化背景和情感主题的读者。",
+        "revision": 3,
+        "available": 4
+      },
+      "9787532731725": {
+        "id": "9136fcf8f97be28808471927",
+        "title": "银河帝国：基地",
+        "authors": [
+          "艾萨克·阿西莫夫"
+        ],
+        "category_name": "科幻文学",
+        "material_type": "book",
+        "topics": "银河 文明 历史 社会预测 科幻小说 科幻 历史预测 知识 社会",
+        "summary": "银河帝国衰落之际，心理史学家谢顿试图以数学模型预测社会变化，并安排基地保存知识、缩短文明倒退的时间。小说围绕计划、权力和群体选择展开，适合想读宏大宇宙设定、文明兴衰与科学推演的科幻读者。",
+        "revision": 3,
+        "available": 3
+      },
+      "CAT-0060": {
+        "id": "d3aa3bf36e5a4fe4d2e3c704",
+        "title": "长安十二时辰",
+        "authors": [
+          "马伯庸"
+        ],
+        "category_name": "历史社会",
+        "material_type": "book",
+        "topics": "历史 小说 悬疑 唐代 城市 长安",
+        "summary": "故事把行动集中在唐代长安的一昼夜，张小敬与同伴在城市街巷中追查危机并争取时间。作品结合历史想象、城市空间和紧张推理，适合喜欢唐代背景、行动叙事和多线索悬疑的读者。",
+        "revision": 3,
+        "available": 2
+      },
+      "CAT-0086": {
+        "id": "e6bfebd9a5bd4b8a37613ba3",
+        "title": "非暴力沟通",
+        "authors": [
+          "马歇尔·卢森堡"
+        ],
+        "category_name": "心理成长",
+        "material_type": "book",
+        "topics": "心理 沟通 人际关系 情绪 需要 冲突处理",
+        "summary": "本书围绕观察、感受、需要和请求介绍沟通方法，帮助读者区分事实判断与情绪表达，并练习提出清晰请求。适合关注亲密关系、团队沟通和冲突处理的读者。",
+        "revision": 3,
+        "available": 4
+      },
+      "CAT-0033": {
+        "id": "07a5417668d6ca7147253322",
+        "title": "骆驼祥子",
+        "authors": [
+          "老舍"
+        ],
+        "category_name": "中国文学",
+        "material_type": "book",
+        "topics": "名著 经典 现代 小说 城市 人生 中国文学 劳动 现实",
+        "summary": "小说描写祥子在城市中以劳动谋生、追求稳定生活，却不断受到环境和际遇冲击的经历。作品呈现个人愿望与社会处境之间的张力，适合关注旧北京生活、劳动者命运和现实主义文学的读者。",
+        "revision": 3,
+        "available": 2
+      }
+    },
+    "types": {
+      "book": 50,
+      "journal": 8
+    },
+    "catalog_sha256": "c0ddc2bcadab1736113e1f2c9589656fbd8cee0deedd28c29ebb9e63ccf3ebfa"
+  },
+  "initialization_s": {
+    "runtime": 5.502994507999999,
+    "model_and_collection": 3.759595075,
+    "sync": 2.9933065710000015
+  },
+  "overall": {
+    "queries": 40,
+    "with_gold": 36,
+    "without_gold": 4,
+    "metrics": {
+      "recall@1": 0.7013888888888888,
+      "precision@1": 0.9722222222222222,
+      "hit@1": 0.9722222222222222,
+      "recall@3": 0.8865740740740741,
+      "precision@3": 0.48148148148148145,
+      "hit@3": 0.9722222222222222,
+      "recall@5": 0.9166666666666666,
+      "precision@5": 0.3111111111111111,
+      "hit@5": 0.9722222222222222,
+      "recall@10": 0.925925925925926,
+      "precision@10": 0.15833333333333333,
+      "hit@10": 0.9722222222222222,
+      "mrr@10": 0.9722222222222222
+    },
+    "empty_rate": 0.075,
+    "false_return_rate": 0.25,
+    "latency_ms": {
+      "n": 120,
+      "mean": 17.62902906666642,
+      "p50": 17.526141999999467,
+      "p95": 23.843211150000876
+    }
+  },
+  "by_category": {
+    "精确书名或作者": {
+      "queries": 8,
+      "with_gold": 8,
+      "without_gold": 0,
+      "metrics": {
+        "recall@1": 0.875,
+        "precision@1": 1.0,
+        "hit@1": 1.0,
+        "recall@3": 1.0,
+        "precision@3": 0.41666666666666663,
+        "hit@3": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.25,
+        "hit@5": 1.0,
+        "recall@10": 1.0,
+        "precision@10": 0.125,
+        "hit@10": 1.0,
+        "mrr@10": 1.0
+      },
+      "empty_rate": 0.0,
+      "false_return_rate": null,
+      "latency_ms": {
+        "n": 24,
+        "mean": 16.308888999999827,
+        "p50": 15.568041499998131,
+        "p95": 20.455577750000838
+      }
+    },
+    "普通主题": {
+      "queries": 8,
+      "with_gold": 8,
+      "without_gold": 0,
+      "metrics": {
+        "recall@1": 0.7291666666666666,
+        "precision@1": 1.0,
+        "hit@1": 1.0,
+        "recall@3": 1.0,
+        "precision@3": 0.5416666666666666,
+        "hit@3": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.325,
+        "hit@5": 1.0,
+        "recall@10": 1.0,
+        "precision@10": 0.1625,
+        "hit@10": 1.0,
+        "mrr@10": 1.0
+      },
+      "empty_rate": 0.0,
+      "false_return_rate": null,
+      "latency_ms": {
+        "n": 24,
+        "mean": 18.820687124999996,
+        "p50": 18.466471500000026,
+        "p95": 21.32176544999922
+      }
+    },
+    "口语改写": {
+      "queries": 8,
+      "with_gold": 8,
+      "without_gold": 0,
+      "metrics": {
+        "recall@1": 0.6041666666666666,
+        "precision@1": 0.875,
+        "hit@1": 0.875,
+        "recall@3": 0.7291666666666666,
+        "precision@3": 0.375,
+        "hit@3": 0.875,
+        "recall@5": 0.7708333333333334,
+        "precision@5": 0.25,
+        "hit@5": 0.875,
+        "recall@10": 0.8125,
+        "precision@10": 0.1375,
+        "hit@10": 0.875,
+        "mrr@10": 0.875
+      },
+      "empty_rate": 0.0,
+      "false_return_rate": null,
+      "latency_ms": {
+        "n": 24,
+        "mean": 22.666330666666422,
+        "p50": 23.02622699999901,
+        "p95": 26.36201490000047
+      }
+    },
+    "复合条件": {
+      "queries": 8,
+      "with_gold": 8,
+      "without_gold": 0,
+      "metrics": {
+        "recall@1": 0.75,
+        "precision@1": 1.0,
+        "hit@1": 1.0,
+        "recall@3": 0.875,
+        "precision@3": 0.5,
+        "hit@3": 1.0,
+        "recall@5": 0.9375,
+        "precision@5": 0.35000000000000003,
+        "hit@5": 1.0,
+        "recall@10": 0.9375,
+        "precision@10": 0.17500000000000002,
+        "hit@10": 1.0,
+        "mrr@10": 1.0
+      },
+      "empty_rate": 0.0,
+      "false_return_rate": null,
+      "latency_ms": {
+        "n": 24,
+        "mean": 16.577758291666782,
+        "p50": 16.0365579999997,
+        "p95": 19.300730649998776
+      }
+    },
+    "模糊歧义": {
+      "queries": 4,
+      "with_gold": 4,
+      "without_gold": 0,
+      "metrics": {
+        "recall@1": 0.3958333333333333,
+        "precision@1": 1.0,
+        "hit@1": 1.0,
+        "recall@3": 0.7708333333333334,
+        "precision@3": 0.6666666666666666,
+        "hit@3": 1.0,
+        "recall@5": 0.8333333333333334,
+        "precision@5": 0.45,
+        "hit@5": 1.0,
+        "recall@10": 0.8333333333333334,
+        "precision@10": 0.225,
+        "hit@10": 1.0,
+        "mrr@10": 1.0
+      },
+      "empty_rate": 0.0,
+      "false_return_rate": null,
+      "latency_ms": {
+        "n": 12,
+        "mean": 16.98113033333204,
+        "p50": 16.919700999999066,
+        "p95": 17.65790644999914
+      }
+    },
+    "无相关结果": {
+      "queries": 4,
+      "with_gold": 0,
+      "without_gold": 4,
+      "metrics": {
+        "recall@1": null,
+        "precision@1": null,
+        "hit@1": null,
+        "recall@3": null,
+        "precision@3": null,
+        "hit@3": null,
+        "recall@5": null,
+        "precision@5": null,
+        "hit@5": null,
+        "recall@10": null,
+        "precision@10": null,
+        "hit@10": null,
+        "mrr@10": null
+      },
+      "empty_rate": 0.75,
+      "false_return_rate": 0.25,
+      "latency_ms": {
+        "n": 12,
+        "mean": 10.56183016666612,
+        "p50": 10.335571000000598,
+        "p95": 20.030325749998923
+      }
+    }
+  },
+  "queries": [
+    {
+      "query_id": "Q01",
+      "q": "数据库系统概念",
+      "category": "精确书名或作者",
+      "purpose": "区分末字近似的教材",
+      "base_intent_id": null,
+      "filters": {},
+      "gold": [
+        "9787111407010"
+      ],
+      "reason": "只取「概念」，不含「概论」。",
+      "samples_ms": [
+        15.13442299999923,
+        14.918348999998443,
+        16.711989000000926
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "id": "1f1255028ec2aeb00d5acffe",
+          "isbn": "9787111407010",
+          "title": "数据库系统概念",
+          "distance": 0.6961248747292418,
+          "relevance_score": 5.54807372328784,
+          "match_reasons": [
+            "书名或编号精确匹配",
+            "主题或简介相关"
+          ]
+        }
+      ],
+      "returned": 1,
+      "metrics": {
+        "recall@1": 1.0,
+        "precision@1": 1.0,
+        "hit@1": 1,
+        "recall@3": 1.0,
+        "precision@3": 0.3333333333333333,
+        "hit@3": 1,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "hit@5": 1,
+        "recall@10": 1.0,
+        "precision@10": 0.1,
+        "hit@10": 1,
+        "mrr@10": 1.0
+      },
+      "gold_ranks": {
+        "9787111407010": 1
+      },
+      "latency_ms": {
+        "n": 3,
+        "mean": 15.5882536666662,
+        "p50": 15.13442299999923,
+        "p95": 16.554232400000757
+      },
+      "intent": {
+        "expression": {
+          "field": "title",
+          "value": "数据库系统概念"
+        },
+        "positive": "数据库系统概念",
+        "negative": [],
+        "filters": {
+          "category": "",
+          "available": false,
+          "material_type": ""
+        },
+        "unknown": [],
+        "preferences": [],
+        "unsupported": [],
+        "core": "数据库系统概念",
+        "topic_expansions": [],
+        "labels": [],
+        "facet_only": false
+      },
+      "gold_trace": {
+        "9787111407010": {
+          "accepted": true,
+          "distance": 0.6961248747292418,
+          "score": 5.54807372328784
+        }
+      }
+    },
+    {
+      "query_id": "Q02",
+      "q": "我，机器人",
+      "category": "精确书名或作者",
+      "purpose": "含标点的短标题",
+      "base_intent_id": null,
+      "filters": {},
+      "gold": [
+        "9787532776774"
+      ],
+      "reason": "完整题名。",
+      "samples_ms": [
+        15.034524000000715,
+        15.067746999999798,
+        14.703841999999412
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "id": "176ba256bf1234157955941e",
+          "isbn": "9787532776774",
+          "title": "我，机器人",
+          "distance": 0.8728658330557003,
+          "relevance_score": 5.489937586962144,
+          "match_reasons": [
+            "书名或编号精确匹配",
+            "主题或简介相关"
+          ]
+        }
+      ],
+      "returned": 1,
+      "metrics": {
+        "recall@1": 1.0,
+        "precision@1": 1.0,
+        "hit@1": 1,
+        "recall@3": 1.0,
+        "precision@3": 0.3333333333333333,
+        "hit@3": 1,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "hit@5": 1,
+        "recall@10": 1.0,
+        "precision@10": 0.1,
+        "hit@10": 1,
+        "mrr@10": 1.0
+      },
+      "gold_ranks": {
+        "9787532776774": 1
+      },
+      "latency_ms": {
+        "n": 3,
+        "mean": 14.935370999999975,
+        "p50": 15.034524000000715,
+        "p95": 15.06442469999989
+      },
+      "intent": {
+        "expression": {
+          "field": "title",
+          "value": "我，机器人"
+        },
+        "positive": "我，机器人",
+        "negative": [],
+        "filters": {
+          "category": "",
+          "available": false,
+          "material_type": ""
+        },
+        "unknown": [],
+        "preferences": [],
+        "unsupported": [],
+        "core": "我机器人",
+        "topic_expansions": [],
+        "labels": [],
+        "facet_only": false
+      },
+      "gold_trace": {
+        "9787532776774": {
+          "accepted": true,
+          "distance": 0.8728658330557003,
+          "score": 5.489937586962144
+        }
+      }
+    },
+    {
+      "query_id": "Q03",
+      "q": "嫌疑人X的献身",
+      "category": "精确书名或作者",
+      "purpose": "中西文混排题名",
+      "base_intent_id": null,
+      "filters": {},
+      "gold": [
+        "CAT-0057"
+      ],
+      "reason": "完整题名。",
+      "samples_ms": [
+        18.480945000000304,
+        15.3220499999982,
+        15.623211999997721
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "id": "0bbd4561dfd38d6d4c5fa8e7",
+          "isbn": "CAT-0057",
+          "title": "嫌疑人X的献身",
+          "distance": 0.7336290812083924,
+          "relevance_score": 5.471482520120134,
+          "match_reasons": [
+            "书名或编号精确匹配"
+          ]
+        }
+      ],
+      "returned": 1,
+      "metrics": {
+        "recall@1": 1.0,
+        "precision@1": 1.0,
+        "hit@1": 1,
+        "recall@3": 1.0,
+        "precision@3": 0.3333333333333333,
+        "hit@3": 1,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "hit@5": 1,
+        "recall@10": 1.0,
+        "precision@10": 0.1,
+        "hit@10": 1,
+        "mrr@10": 1.0
+      },
+      "gold_ranks": {
+        "CAT-0057": 1
+      },
+      "latency_ms": {
+        "n": 3,
+        "mean": 16.475402333332074,
+        "p50": 15.623211999997721,
+        "p95": 18.195171700000046
+      },
+      "intent": {
+        "expression": {
+          "field": "title",
+          "value": "嫌疑人X的献身"
+        },
+        "positive": "嫌疑人X的献身",
+        "negative": [],
+        "filters": {
+          "category": "",
+          "available": false,
+          "material_type": ""
+        },
+        "unknown": [],
+        "preferences": [],
+        "unsupported": [],
+        "core": "嫌疑人x献身",
+        "topic_expansions": [],
+        "labels": [],
+        "facet_only": false
+      },
+      "gold_trace": {
+        "CAT-0057": {
+          "accepted": true,
+          "distance": 0.7336290812083924,
+          "score": 5.471482520120134
+        }
+      }
+    },
+    {
+      "query_id": "Q04",
+      "q": "深度学习",
+      "category": "精确书名或作者",
+      "purpose": "短标题与长标题重叠",
+      "base_intent_id": null,
+      "filters": {},
+      "gold": [
+        "9787115461476"
+      ],
+      "reason": "按指定书名理解，不含《动手学深度学习》。",
+      "samples_ms": [
+        20.720906000001094,
+        14.832896000001483,
+        15.51287099999854
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "id": "ec7a2f06e819eb291638ffce",
+          "isbn": "9787115461476",
+          "title": "深度学习",
+          "distance": 0.792145931688201,
+          "relevance_score": 5.554827177478204,
+          "match_reasons": [
+            "书名或编号精确匹配",
+            "主题或简介相关"
+          ]
+        }
+      ],
+      "returned": 1,
+      "metrics": {
+        "recall@1": 1.0,
+        "precision@1": 1.0,
+        "hit@1": 1,
+        "recall@3": 1.0,
+        "precision@3": 0.3333333333333333,
+        "hit@3": 1,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "hit@5": 1,
+        "recall@10": 1.0,
+        "precision@10": 0.1,
+        "hit@10": 1,
+        "mrr@10": 1.0
+      },
+      "gold_ranks": {
+        "9787115461476": 1
+      },
+      "latency_ms": {
+        "n": 3,
+        "mean": 17.022224333333707,
+        "p50": 15.51287099999854,
+        "p95": 20.20010250000084
+      },
+      "intent": {
+        "expression": {
+          "field": "title",
+          "value": "深度学习"
+        },
+        "positive": "深度学习",
+        "negative": [],
+        "filters": {
+          "category": "",
+          "available": false,
+          "material_type": ""
+        },
+        "unknown": [],
+        "preferences": [],
+        "unsupported": [],
+        "core": "深度学习",
+        "topic_expansions": [],
+        "labels": [],
+        "facet_only": false
+      },
+      "gold_trace": {
+        "9787115461476": {
+          "accepted": true,
+          "distance": 0.792145931688201,
+          "score": 5.554827177478204
+        }
+      }
+    },
+    {
+      "query_id": "Q05",
+      "q": "金庸",
+      "category": "精确书名或作者",
+      "purpose": "同作者多书",
+      "base_intent_id": null,
+      "filters": {},
+      "gold": [
+        "CAT-0011",
+        "CAT-0012"
+      ],
+      "reason": "两部射雕系列作品均署名金庸。",
+      "samples_ms": [
+        18.952050999999415,
+        13.782763000001808,
+        16.05307500000208
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "id": "c8406defed5be4b6c81fa547",
+          "isbn": "CAT-0011",
+          "title": "射雕英雄传",
+          "distance": 0.8701503503304552,
+          "relevance_score": 3.8094127697479014,
+          "match_reasons": [
+            "作者姓名或姓氏匹配"
+          ]
+        },
+        {
+          "rank": 2,
+          "id": "3988fe195291edadda28b60c",
+          "isbn": "CAT-0012",
+          "title": "神雕侠侣",
+          "distance": 0.894731436738846,
+          "relevance_score": 3.798589130614726,
+          "match_reasons": [
+            "作者姓名或姓氏匹配"
+          ]
+        }
+      ],
+      "returned": 2,
+      "metrics": {
+        "recall@1": 0.5,
+        "precision@1": 1.0,
+        "hit@1": 1,
+        "recall@3": 1.0,
+        "precision@3": 0.6666666666666666,
+        "hit@3": 1,
+        "recall@5": 1.0,
+        "precision@5": 0.4,
+        "hit@5": 1,
+        "recall@10": 1.0,
+        "precision@10": 0.2,
+        "hit@10": 1,
+        "mrr@10": 1.0
+      },
+      "gold_ranks": {
+        "CAT-0011": 1,
+        "CAT-0012": 2
+      },
+      "latency_ms": {
+        "n": 3,
+        "mean": 16.262629666667767,
+        "p50": 16.05307500000208,
+        "p95": 18.66215339999968
+      },
+      "intent": {
+        "expression": {
+          "field": "author",
+          "value": "金庸"
+        },
+        "positive": "金庸",
+        "negative": [],
+        "filters": {
+          "category": "",
+          "available": false,
+          "material_type": ""
+        },
+        "unknown": [],
+        "preferences": [],
+        "unsupported": [],
+        "core": "金庸",
+        "topic_expansions": [],
+        "labels": [],
+        "facet_only": false
+      },
+      "gold_trace": {
+        "CAT-0011": {
+          "accepted": true,
+          "distance": 0.8701503503304552,
+          "score": 3.8094127697479014
+        },
+        "CAT-0012": {
+          "accepted": true,
+          "distance": 0.894731436738846,
+          "score": 3.798589130614726
+        }
+      }
+    },
+    {
+      "query_id": "Q06",
+      "q": "东野圭吾",
+      "category": "精确书名或作者",
+      "purpose": "作者跨类别召回",
+      "base_intent_id": null,
+      "filters": {},
+      "gold": [
+        "CAT-0057",
+        "9787544270878"
+      ],
+      "reason": "推理和外国文学两条记录均署名东野圭吾。",
+      "samples_ms": [
+        20.97619999999978,
+        14.31586100000004,
+        18.018621999999596
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "id": "8655d5e1868ddfc94a113d1a",
+          "isbn": "9787544270878",
+          "title": "解忧杂货店",
+          "distance": 0.963280770919693,
+          "relevance_score": 3.772042836497304,
+          "match_reasons": [
+            "作者姓名或姓氏匹配"
+          ]
+        },
+        {
+          "rank": 2,
+          "id": "0bbd4561dfd38d6d4c5fa8e7",
+          "isbn": "CAT-0057",
+          "title": "嫌疑人X的献身",
+          "distance": 1.0083860495214803,
+          "relevance_score": 3.7498096911858294,
+          "match_reasons": [
+            "作者姓名或姓氏匹配"
+          ]
+        }
+      ],
+      "returned": 2,
+      "metrics": {
+        "recall@1": 0.5,
+        "precision@1": 1.0,
+        "hit@1": 1,
+        "recall@3": 1.0,
+        "precision@3": 0.6666666666666666,
+        "hit@3": 1,
+        "recall@5": 1.0,
+        "precision@5": 0.4,
+        "hit@5": 1,
+        "recall@10": 1.0,
+        "precision@10": 0.2,
+        "hit@10": 1,
+        "mrr@10": 1.0
+      },
+      "gold_ranks": {
+        "CAT-0057": 2,
+        "9787544270878": 1
+      },
+      "latency_ms": {
+        "n": 3,
+        "mean": 17.77022766666647,
+        "p50": 18.018621999999596,
+        "p95": 20.68044219999976
+      },
+      "intent": {
+        "expression": {
+          "field": "author",
+          "value": "东野圭吾"
+        },
+        "positive": "东野圭吾",
+        "negative": [],
+        "filters": {
+          "category": "",
+          "available": false,
+          "material_type": ""
+        },
+        "unknown": [],
+        "preferences": [],
+        "unsupported": [],
+        "core": "东野圭吾",
+        "topic_expansions": [],
+        "labels": [],
+        "facet_only": false
+      },
+      "gold_trace": {
+        "CAT-0057": {
+          "accepted": true,
+          "distance": 1.0083860495214803,
+          "score": 3.7498096911858294
+        },
+        "9787544270878": {
+          "accepted": true,
+          "distance": 0.963280770919693,
+          "score": 3.772042836497304
+        }
+      }
+    },
+    {
+      "query_id": "Q07",
+      "q": "Henry F. Korth",
+      "category": "精确书名或作者",
+      "purpose": "英文合著者匹配",
+      "base_intent_id": null,
+      "filters": {},
+      "gold": [
+        "9787111407010"
+      ],
+      "reason": "按作者表计入合著。",
+      "samples_ms": [
+        15.470419999999763,
+        18.147369999997665,
+        15.66725700000049
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "id": "1f1255028ec2aeb00d5acffe",
+          "isbn": "9787111407010",
+          "title": "数据库系统概念",
+          "distance": 1.2278188964607228,
+          "relevance_score": 3.6574846558115706,
+          "match_reasons": [
+            "作者姓名或姓氏匹配"
+          ]
+        }
+      ],
+      "returned": 1,
+      "metrics": {
+        "recall@1": 1.0,
+        "precision@1": 1.0,
+        "hit@1": 1,
+        "recall@3": 1.0,
+        "precision@3": 0.3333333333333333,
+        "hit@3": 1,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "hit@5": 1,
+        "recall@10": 1.0,
+        "precision@10": 0.1,
+        "hit@10": 1,
+        "mrr@10": 1.0
+      },
+      "gold_ranks": {
+        "9787111407010": 1
+      },
+      "latency_ms": {
+        "n": 3,
+        "mean": 16.428348999999304,
+        "p50": 15.66725700000049,
+        "p95": 17.899358699997947
+      },
+      "intent": {
+        "expression": {
+          "field": "author",
+          "value": "Henry F. Korth"
+        },
+        "positive": "Henry F. Korth",
+        "negative": [],
+        "filters": {
+          "category": "",
+          "available": false,
+          "material_type": ""
+        },
+        "unknown": [],
+        "preferences": [],
+        "unsupported": [],
+        "core": "henryfkorth",
+        "topic_expansions": [],
+        "labels": [],
+        "facet_only": false
+      },
+      "gold_trace": {
+        "9787111407010": {
+          "accepted": true,
+          "distance": 1.2278188964607228,
+          "score": 3.6574846558115706
+        }
+      }
+    },
+    {
+      "query_id": "Q08",
+      "q": "博物 · 2026年第2期",
+      "category": "精确书名或作者",
+      "purpose": "精确到单期",
+      "base_intent_id": null,
+      "filters": {
+        "material_type": "journal"
+      },
+      "gold": [
+        "JNL-008-2026-02"
+      ],
+      "reason": "第1期不满足期次。",
+      "samples_ms": [
+        14.758579999998744,
+        17.13274100000106,
+        16.07464199999953
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "id": "958e2c29ffac0c1c5c79f922",
+          "isbn": "JNL-008-2026-02",
+          "title": "博物 · 2026年第2期",
+          "distance": 0.7459470444888869,
+          "relevance_score": 5.560065437504725,
+          "match_reasons": [
+            "书名或编号精确匹配",
+            "主题或简介相关"
+          ]
+        }
+      ],
+      "returned": 1,
+      "metrics": {
+        "recall@1": 1.0,
+        "precision@1": 1.0,
+        "hit@1": 1,
+        "recall@3": 1.0,
+        "precision@3": 0.3333333333333333,
+        "hit@3": 1,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "hit@5": 1,
+        "recall@10": 1.0,
+        "precision@10": 0.1,
+        "hit@10": 1,
+        "mrr@10": 1.0
+      },
+      "gold_ranks": {
+        "JNL-008-2026-02": 1
+      },
+      "latency_ms": {
+        "n": 3,
+        "mean": 15.98865433333311,
+        "p50": 16.07464199999953,
+        "p95": 17.02693110000091
+      },
+      "intent": {
+        "expression": {
+          "op": "and",
+          "args": [
+            {
+              "field": "issue",
+              "value": [
+                2026,
+                2
+              ]
+            },
+            {
+              "field": "title",
+              "value": "博物"
+            }
+          ]
+        },
+        "positive": "博物 · 2026年第2期",
+        "negative": [],
+        "filters": {
+          "category": "",
+          "available": false,
+          "material_type": "journal"
+        },
+        "unknown": [],
+        "preferences": [],
+        "unsupported": [],
+        "core": "博物2026年第2期",
+        "topic_expansions": [],
+        "labels": [],
+        "facet_only": false
+      },
+      "gold_trace": {
+        "JNL-008-2026-02": {
+          "accepted": true,
+          "distance": 0.7459470444888869,
+          "score": 5.560065437504725
+        }
+      }
+    },
+    {
+      "query_id": "Q09",
+      "q": "数据库事务处理",
+      "category": "普通主题",
+      "purpose": "查找讲事务的教材",
+      "base_intent_id": "I01",
+      "filters": {},
+      "gold": [
+        "9787111407010",
+        "9787040406641"
+      ],
+      "reason": "两本简介均明确讲事务。",
+      "samples_ms": [
+        18.454786999999584,
+        17.785014000001098,
+        17.65860199999736
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "id": "1f1255028ec2aeb00d5acffe",
+          "isbn": "9787111407010",
+          "title": "数据库系统概念",
+          "distance": 0.9395866933552506,
+          "relevance_score": 0.6634549635877028,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 2,
+          "id": "d3d9ac3f68d5ee694034736d",
+          "isbn": "9787040406641",
+          "title": "数据库系统概论",
+          "distance": 0.9631761085136633,
+          "relevance_score": 0.6213755490306818,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        }
+      ],
+      "returned": 2,
+      "metrics": {
+        "recall@1": 0.5,
+        "precision@1": 1.0,
+        "hit@1": 1,
+        "recall@3": 1.0,
+        "precision@3": 0.6666666666666666,
+        "hit@3": 1,
+        "recall@5": 1.0,
+        "precision@5": 0.4,
+        "hit@5": 1,
+        "recall@10": 1.0,
+        "precision@10": 0.2,
+        "hit@10": 1,
+        "mrr@10": 1.0
+      },
+      "gold_ranks": {
+        "9787111407010": 1,
+        "9787040406641": 2
+      },
+      "latency_ms": {
+        "n": 3,
+        "mean": 17.96613433333268,
+        "p50": 17.785014000001098,
+        "p95": 18.387809699999735
+      },
+      "intent": {
+        "expression": null,
+        "positive": "数据库事务处理",
+        "negative": [],
+        "filters": {
+          "category": "",
+          "available": false,
+          "material_type": ""
+        },
+        "unknown": [
+          "数据库事务处理"
+        ],
+        "preferences": [],
+        "unsupported": [],
+        "core": "数据库事务处理",
+        "topic_expansions": [],
+        "labels": [],
+        "facet_only": false
+      },
+      "gold_trace": {
+        "9787111407010": {
+          "accepted": true,
+          "distance": 0.9395866933552506,
+          "score": 0.6634549635877028
+        },
+        "9787040406641": {
+          "accepted": true,
+          "distance": 0.9631761085136633,
+          "score": 0.6213755490306818
+        }
+      }
+    },
+    {
+      "query_id": "Q10",
+      "q": "人工智能伦理题材的科幻小说",
+      "category": "普通主题",
+      "purpose": "区分伦理故事与技术书",
+      "base_intent_id": "I02",
+      "filters": {},
+      "gold": [
+        "9787532776774",
+        "9787573500610",
+        "9787544291170"
+      ],
+      "reason": "分别讨论机器责任、陪伴关系与身份、仿生人生命价值，三者主题均涉及伦理。",
+      "samples_ms": [
+        17.039154999999084,
+        18.325777000001153,
+        16.878507000001264
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "id": "176ba256bf1234157955941e",
+          "isbn": "9787532776774",
+          "title": "我，机器人",
+          "distance": 0.8135467238010563,
+          "relevance_score": 0.5756676753557058,
+          "match_reasons": [
+            "主题或简介相关",
+            "符合查询条件"
+          ]
+        },
+        {
+          "rank": 2,
+          "id": "b94074d3be6944ca91991cb7",
+          "isbn": "9787573500610",
+          "title": "克拉拉与太阳",
+          "distance": 0.9039603115786038,
+          "relevance_score": 0.5290939457455531,
+          "match_reasons": [
+            "主题或简介相关",
+            "符合查询条件"
+          ]
+        },
+        {
+          "rank": 3,
+          "id": "31d652265370927e43a4abca",
+          "isbn": "9787544291170",
+          "title": "仿生人会梦见电子羊吗？",
+          "distance": 0.942291761357968,
+          "relevance_score": 0.5108414336252202,
+          "match_reasons": [
+            "主题或简介相关",
+            "符合查询条件"
+          ]
+        }
+      ],
+      "returned": 3,
+      "metrics": {
+        "recall@1": 0.3333333333333333,
+        "precision@1": 1.0,
+        "hit@1": 1,
+        "recall@3": 1.0,
+        "precision@3": 1.0,
+        "hit@3": 1,
+        "recall@5": 1.0,
+        "precision@5": 0.6,
+        "hit@5": 1,
+        "recall@10": 1.0,
+        "precision@10": 0.3,
+        "hit@10": 1,
+        "mrr@10": 1.0
+      },
+      "gold_ranks": {
+        "9787532776774": 1,
+        "9787573500610": 2,
+        "9787544291170": 3
+      },
+      "latency_ms": {
+        "n": 3,
+        "mean": 17.414479666667166,
+        "p50": 17.039154999999084,
+        "p95": 18.197114800000946
+      },
+      "intent": {
+        "expression": {
+          "op": "and",
+          "args": [
+            {
+              "field": "format",
+              "value": "novel"
+            },
+            {
+              "field": "topic",
+              "value": "人工智能"
+            },
+            {
+              "field": "genre",
+              "value": "科幻"
+            }
+          ]
+        },
+        "positive": "人工智能伦理题材的科幻小说",
+        "negative": [],
+        "filters": {
+          "category": "",
+          "available": false,
+          "material_type": ""
+        },
+        "unknown": [],
+        "preferences": [],
+        "unsupported": [],
+        "core": "人工智能伦理题材",
+        "topic_expansions": [],
+        "labels": [
+          "小说",
+          "科幻"
+        ],
+        "facet_only": false
+      },
+      "gold_trace": {
+        "9787532776774": {
+          "accepted": true,
+          "distance": 0.8135467238010563,
+          "score": 0.5756676753557058
+        },
+        "9787573500610": {
+          "accepted": true,
+          "distance": 0.9039603115786038,
+          "score": 0.5290939457455531
+        },
+        "9787544291170": {
+          "accepted": true,
+          "distance": 0.942291761357968,
+          "score": 0.5108414336252202
+        }
+      }
+    },
+    {
+      "query_id": "Q11",
+      "q": "介绍黑洞的科普书",
+      "category": "普通主题",
+      "purpose": "定位特定天体主题",
+      "base_intent_id": "I03",
+      "filters": {},
+      "gold": [
+        "CAT-0078"
+      ],
+      "reason": "《时间简史》明确介绍黑洞，仅涉及宇宙不算。",
+      "samples_ms": [
+        18.522598000000556,
+        18.368224999999683,
+        23.768873999998164
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "id": "6a9d03e2fc7544cecd2fc2ff",
+          "isbn": "CAT-0078",
+          "title": "时间简史",
+          "distance": 0.9304426396163216,
+          "relevance_score": 0.5706774498200264,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 2,
+          "id": "a55e114f5c33dea7fd96b04a",
+          "isbn": "CAT-0079",
+          "title": "万物简史",
+          "distance": 0.964344714140981,
+          "relevance_score": 0.46377481884355887,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 3,
+          "id": "958e2c29ffac0c1c5c79f922",
+          "isbn": "JNL-008-2026-02",
+          "title": "博物 · 2026年第2期",
+          "distance": 1.0671777240255143,
+          "relevance_score": 0.4443030391668249,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 4,
+          "id": "0c880951ce6f2604f4faa805",
+          "isbn": "JNL-008-2026-01",
+          "title": "博物 · 2026年第1期",
+          "distance": 1.0672531118930637,
+          "relevance_score": 0.44426281161953696,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 5,
+          "id": "f52696c2e9e75b17fbd47db8",
+          "isbn": "9787121407390",
+          "title": "人工智能：一种现代的方法",
+          "distance": 1.0503088410338455,
+          "relevance_score": 0.4056050245525582,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 6,
+          "id": "c30b14f42245d37796f2f8a9",
+          "isbn": "9787302423287",
+          "title": "机器学习",
+          "distance": 1.0896204306023212,
+          "relevance_score": 0.388291689199875,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 7,
+          "id": "e6bfebd9a5bd4b8a37613ba3",
+          "isbn": "CAT-0086",
+          "title": "非暴力沟通",
+          "distance": 1.12027683134771,
+          "relevance_score": 0.37199868395819446,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 8,
+          "id": "5d98df63769a1cbdfd69f091",
+          "isbn": "9787111213826",
+          "title": "算法导论",
+          "distance": 1.1171623907401982,
+          "relevance_score": 0.37105821148957757,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        }
+      ],
+      "returned": 8,
+      "metrics": {
+        "recall@1": 1.0,
+        "precision@1": 1.0,
+        "hit@1": 1,
+        "recall@3": 1.0,
+        "precision@3": 0.3333333333333333,
+        "hit@3": 1,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "hit@5": 1,
+        "recall@10": 1.0,
+        "precision@10": 0.1,
+        "hit@10": 1,
+        "mrr@10": 1.0
+      },
+      "gold_ranks": {
+        "CAT-0078": 1
+      },
+      "latency_ms": {
+        "n": 3,
+        "mean": 20.21989899999947,
+        "p50": 18.522598000000556,
+        "p95": 23.244246399998403
+      },
+      "intent": {
+        "expression": null,
+        "positive": "介绍黑洞的科普书",
+        "negative": [],
+        "filters": {
+          "category": "",
+          "available": false,
+          "material_type": ""
+        },
+        "unknown": [
+          "介绍黑洞的科普书"
+        ],
+        "preferences": [],
+        "unsupported": [],
+        "core": "介绍黑洞科普",
+        "topic_expansions": [],
+        "labels": [],
+        "facet_only": false
+      },
+      "gold_trace": {
+        "CAT-0078": {
+          "accepted": true,
+          "distance": 0.9304426396163216,
+          "score": 0.5706774498200264
+        }
+      }
+    },
+    {
+      "query_id": "Q12",
+      "q": "写普通人逆境成长的修仙小说",
+      "category": "普通主题",
+      "purpose": "按人物起点与题材检索",
+      "base_intent_id": "I04",
+      "filters": {},
+      "gold": [
+        "CAT-0007",
+        "CAT-0009"
+      ],
+      "reason": "韩立、王林均平凡起步且有修仙与逆境标签。",
+      "samples_ms": [
+        17.106880000000046,
+        19.10313399999808,
+        18.605682999996986
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "id": "6efe65422c2c1c3f829ec1d5",
+          "isbn": "CAT-0007",
+          "title": "凡人修仙传",
+          "distance": 0.7629418164025897,
+          "relevance_score": 0.5832210455464795,
+          "match_reasons": [
+            "主题或简介相关",
+            "符合查询条件"
+          ]
+        },
+        {
+          "rank": 2,
+          "id": "77d3f40b08346add8f4583d3",
+          "isbn": "CAT-0009",
+          "title": "仙逆",
+          "distance": 0.7915448384699759,
+          "relevance_score": 0.5227233735825542,
+          "match_reasons": [
+            "主题或简介相关",
+            "符合查询条件"
+          ]
+        }
+      ],
+      "returned": 2,
+      "metrics": {
+        "recall@1": 0.5,
+        "precision@1": 1.0,
+        "hit@1": 1,
+        "recall@3": 1.0,
+        "precision@3": 0.6666666666666666,
+        "hit@3": 1,
+        "recall@5": 1.0,
+        "precision@5": 0.4,
+        "hit@5": 1,
+        "recall@10": 1.0,
+        "precision@10": 0.2,
+        "hit@10": 1,
+        "mrr@10": 1.0
+      },
+      "gold_ranks": {
+        "CAT-0007": 1,
+        "CAT-0009": 2
+      },
+      "latency_ms": {
+        "n": 3,
+        "mean": 18.27189899999837,
+        "p50": 18.605682999996986,
+        "p95": 19.05338889999797
+      },
+      "intent": {
+        "expression": {
+          "op": "and",
+          "args": [
+            {
+              "field": "format",
+              "value": "novel"
+            },
+            {
+              "field": "genre",
+              "value": "修仙"
+            }
+          ]
+        },
+        "positive": "写普通人逆境成长的修仙小说",
+        "negative": [],
+        "filters": {
+          "category": "",
+          "available": false,
+          "material_type": ""
+        },
+        "unknown": [],
+        "preferences": [],
+        "unsupported": [],
+        "core": "写普通人逆境成长",
+        "topic_expansions": [],
+        "labels": [
+          "小说",
+          "修仙"
+        ],
+        "facet_only": false
+      },
+      "gold_trace": {
+        "CAT-0007": {
+          "accepted": true,
+          "distance": 0.7629418164025897,
+          "score": 0.5832210455464795
+        },
+        "CAT-0009": {
+          "accepted": true,
+          "distance": 0.7915448384699759,
+          "score": 0.5227233735825542
+        }
+      }
+    },
+    {
+      "query_id": "Q13",
+      "q": "如何用非指责的方式表达感受和需要",
+      "category": "普通主题",
+      "purpose": "匹配具体沟通方法",
+      "base_intent_id": "I05",
+      "filters": {},
+      "gold": [
+        "CAT-0086"
+      ],
+      "reason": "明确讲感受、需要和请求，自我接纳不是该方法。",
+      "samples_ms": [
+        20.09571099999974,
+        19.588740999999743,
+        21.33476999999928
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "id": "e6bfebd9a5bd4b8a37613ba3",
+          "isbn": "CAT-0086",
+          "title": "非暴力沟通",
+          "distance": 0.9822741221050763,
+          "relevance_score": 0.5368068882935492,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 2,
+          "id": "7517f6ea479b73fdc2727fbf",
+          "isbn": "9787508649347",
+          "title": "思考，快与慢",
+          "distance": 1.0961332343963825,
+          "relevance_score": 0.4193145461138754,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 3,
+          "id": "582e6b79c3044dec4892053f",
+          "isbn": "9787115374965",
+          "title": "被讨厌的勇气",
+          "distance": 1.0714008756305007,
+          "relevance_score": 0.41560755256816995,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 4,
+          "id": "1f1255028ec2aeb00d5acffe",
+          "isbn": "9787111407010",
+          "title": "数据库系统概念",
+          "distance": 1.1658713316973717,
+          "relevance_score": 0.3476353335818628,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 5,
+          "id": "6d156dda96ac3c12d7f4eaf6",
+          "isbn": "9787108000660",
+          "title": "乡土中国",
+          "distance": 1.1832289715900601,
+          "relevance_score": 0.34026675585125377,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 6,
+          "id": "ec7a2f06e819eb291638ffce",
+          "isbn": "9787115461476",
+          "title": "深度学习",
+          "distance": 1.1812131723334662,
+          "relevance_score": 0.3375335133537014,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        }
+      ],
+      "returned": 6,
+      "metrics": {
+        "recall@1": 1.0,
+        "precision@1": 1.0,
+        "hit@1": 1,
+        "recall@3": 1.0,
+        "precision@3": 0.3333333333333333,
+        "hit@3": 1,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "hit@5": 1,
+        "recall@10": 1.0,
+        "precision@10": 0.1,
+        "hit@10": 1,
+        "mrr@10": 1.0
+      },
+      "gold_ranks": {
+        "CAT-0086": 1
+      },
+      "latency_ms": {
+        "n": 3,
+        "mean": 20.339740666666255,
+        "p50": 20.09571099999974,
+        "p95": 21.210864099999327
+      },
+      "intent": {
+        "expression": null,
+        "positive": "如何用非指责的方式表达感受和需要",
+        "negative": [],
+        "filters": {
+          "category": "",
+          "available": false,
+          "material_type": ""
+        },
+        "unknown": [
+          "如何用非指责的方式表达感受",
+          "需要"
+        ],
+        "preferences": [],
+        "unsupported": [],
+        "core": "如何用非指责方式表达感受需要",
+        "topic_expansions": [],
+        "labels": [],
+        "facet_only": false
+      },
+      "gold_trace": {
+        "CAT-0086": {
+          "accepted": true,
+          "distance": 0.9822741221050763,
+          "score": 0.5368068882935492
+        }
+      }
+    },
+    {
+      "query_id": "Q14",
+      "q": "用代码实现神经网络的教程",
+      "category": "普通主题",
+      "purpose": "区分实践教程与理论书",
+      "base_intent_id": "I06",
+      "filters": {},
+      "gold": [
+        "9787115614025"
+      ],
+      "reason": "《动手学深度学习》明确提供可运行代码。",
+      "samples_ms": [
+        20.28346900000244,
+        20.523627999999405,
+        21.24807299999887
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "id": "72a6a1909553e8684efae455",
+          "isbn": "9787115614025",
+          "title": "动手学深度学习",
+          "distance": 0.8964600154584037,
+          "relevance_score": 0.6344632412747319,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 2,
+          "id": "ec7a2f06e819eb291638ffce",
+          "isbn": "9787115461476",
+          "title": "深度学习",
+          "distance": 0.9308194994339587,
+          "relevance_score": 0.5909897289803502,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 3,
+          "id": "c30b14f42245d37796f2f8a9",
+          "isbn": "9787302423287",
+          "title": "机器学习",
+          "distance": 1.034136276846927,
+          "relevance_score": 0.4849273074668444,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        }
+      ],
+      "returned": 3,
+      "metrics": {
+        "recall@1": 1.0,
+        "precision@1": 1.0,
+        "hit@1": 1,
+        "recall@3": 1.0,
+        "precision@3": 0.3333333333333333,
+        "hit@3": 1,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "hit@5": 1,
+        "recall@10": 1.0,
+        "precision@10": 0.1,
+        "hit@10": 1,
+        "mrr@10": 1.0
+      },
+      "gold_ranks": {
+        "9787115614025": 1
+      },
+      "latency_ms": {
+        "n": 3,
+        "mean": 20.685056666666906,
+        "p50": 20.523627999999405,
+        "p95": 21.175628499998922
+      },
+      "intent": {
+        "expression": null,
+        "positive": "用代码实现神经网络的教程",
+        "negative": [],
+        "filters": {
+          "category": "",
+          "available": false,
+          "material_type": ""
+        },
+        "unknown": [
+          "用代码实现神经网络的教程"
+        ],
+        "preferences": [],
+        "unsupported": [],
+        "core": "用代码实现神经网络教程",
+        "topic_expansions": [],
+        "labels": [],
+        "facet_only": false
+      },
+      "gold_trace": {
+        "9787115614025": {
+          "accepted": true,
+          "distance": 0.8964600154584037,
+          "score": 0.6344632412747319
+        }
+      }
+    },
+    {
+      "query_id": "Q15",
+      "q": "描写阿富汗童年友情与救赎的小说",
+      "category": "普通主题",
+      "purpose": "从故事背景和人物关系找书",
+      "base_intent_id": "I07",
+      "filters": {},
+      "gold": [
+        "CAT-0041"
+      ],
+      "reason": "阿米尔与哈桑的故事满足地点和救赎主题。",
+      "samples_ms": [
+        18.285384000002125,
+        18.478156000000467,
+        20.326558000000716
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "id": "fbb4a96822e8d7fa06dc4702",
+          "isbn": "CAT-0041",
+          "title": "追风筝的人",
+          "distance": 0.8689001672274942,
+          "relevance_score": 0.6583853546114536,
+          "match_reasons": [
+            "主题或简介相关",
+            "符合查询条件"
+          ]
+        }
+      ],
+      "returned": 1,
+      "metrics": {
+        "recall@1": 1.0,
+        "precision@1": 1.0,
+        "hit@1": 1,
+        "recall@3": 1.0,
+        "precision@3": 0.3333333333333333,
+        "hit@3": 1,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "hit@5": 1,
+        "recall@10": 1.0,
+        "precision@10": 0.1,
+        "hit@10": 1,
+        "mrr@10": 1.0
+      },
+      "gold_ranks": {
+        "CAT-0041": 1
+      },
+      "latency_ms": {
+        "n": 3,
+        "mean": 19.03003266666777,
+        "p50": 18.478156000000467,
+        "p95": 20.14171780000069
+      },
+      "intent": {
+        "expression": {
+          "field": "format",
+          "value": "novel"
+        },
+        "positive": "描写阿富汗童年友情与救赎的小说",
+        "negative": [],
+        "filters": {
+          "category": "",
+          "available": false,
+          "material_type": ""
+        },
+        "unknown": [
+          "描写阿富汗童年友情"
+        ],
+        "preferences": [],
+        "unsupported": [],
+        "core": "描写阿富汗童年友情救赎",
+        "topic_expansions": [],
+        "labels": [
+          "小说"
+        ],
+        "facet_only": false
+      },
+      "gold_trace": {
+        "CAT-0041": {
+          "accepted": true,
+          "distance": 0.8689001672274942,
+          "score": 0.6583853546114536
+        }
+      }
+    },
+    {
+      "query_id": "Q16",
+      "q": "介绍软件开发的期刊",
+      "category": "普通主题",
+      "purpose": "按期刊方向召回多期",
+      "base_intent_id": "I08",
+      "filters": {
+        "material_type": "journal"
+      },
+      "gold": [
+        "JNL-013-2026-01",
+        "JNL-013-2026-02"
+      ],
+      "reason": "《程序员》两期均列软件开发。",
+      "samples_ms": [
+        15.224983999999608,
+        16.68821900000239,
+        18.001562000002025
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "id": "41b7bcd11b0aa6dca7aa8ce6",
+          "isbn": "JNL-013-2026-01",
+          "title": "程序员 · 2026年第1期",
+          "distance": 0.8320089323784794,
+          "relevance_score": 0.3404244586565044,
+          "match_reasons": [
+            "符合查询条件"
+          ]
+        },
+        {
+          "rank": 2,
+          "id": "93df19cb5e90e9b825aa3ac5",
+          "isbn": "JNL-013-2026-02",
+          "title": "程序员 · 2026年第2期",
+          "distance": 0.840088757550813,
+          "relevance_score": 0.3370468944050815,
+          "match_reasons": [
+            "符合查询条件"
+          ]
+        }
+      ],
+      "returned": 2,
+      "metrics": {
+        "recall@1": 0.5,
+        "precision@1": 1.0,
+        "hit@1": 1,
+        "recall@3": 1.0,
+        "precision@3": 0.6666666666666666,
+        "hit@3": 1,
+        "recall@5": 1.0,
+        "precision@5": 0.4,
+        "hit@5": 1,
+        "recall@10": 1.0,
+        "precision@10": 0.2,
+        "hit@10": 1,
+        "mrr@10": 1.0
+      },
+      "gold_ranks": {
+        "JNL-013-2026-01": 1,
+        "JNL-013-2026-02": 2
+      },
+      "latency_ms": {
+        "n": 3,
+        "mean": 16.63825500000134,
+        "p50": 16.68821900000239,
+        "p95": 17.87022770000206
+      },
+      "intent": {
+        "expression": {
+          "op": "and",
+          "args": [
+            {
+              "field": "format",
+              "value": "journal"
+            },
+            {
+              "field": "domain",
+              "value": "软件开发"
+            }
+          ]
+        },
+        "positive": "介绍软件开发的期刊",
+        "negative": [],
+        "filters": {
+          "category": "",
+          "available": false,
+          "material_type": "journal"
+        },
+        "unknown": [],
+        "preferences": [],
+        "unsupported": [],
+        "core": "介绍",
+        "topic_expansions": [],
+        "labels": [
+          "期刊",
+          "软件开发"
+        ],
+        "facet_only": false
+      },
+      "gold_trace": {
+        "JNL-013-2026-01": {
+          "accepted": true,
+          "distance": 0.8320089323784794,
+          "score": 0.3404244586565044
+        },
+        "JNL-013-2026-02": {
+          "accepted": true,
+          "distance": 0.840088757550813,
+          "score": 0.3370468944050815
+        }
+      }
+    },
+    {
+      "query_id": "Q17",
+      "q": "一串数据库操作要么全成，要么全撤，这个去哪儿学？",
+      "category": "口语改写",
+      "purpose": "用原子性描述事务",
+      "base_intent_id": "I01",
+      "filters": {},
+      "gold": [
+        "9787111407010",
+        "9787040406641"
+      ],
+      "reason": "两本简介均明确讲事务。",
+      "samples_ms": [
+        24.385640999998515,
+        22.80828700000015,
+        26.50599300000067
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "id": "1f1255028ec2aeb00d5acffe",
+          "isbn": "9787111407010",
+          "title": "数据库系统概念",
+          "distance": 1.0201140342165558,
+          "relevance_score": 0.5081560631543571,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 2,
+          "id": "d3d9ac3f68d5ee694034736d",
+          "isbn": "9787040406641",
+          "title": "数据库系统概论",
+          "distance": 1.0369624987549089,
+          "relevance_score": 0.5035449507574853,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 3,
+          "id": "5d98df63769a1cbdfd69f091",
+          "isbn": "9787111213826",
+          "title": "算法导论",
+          "distance": 1.1363621968563673,
+          "relevance_score": 0.3764951279715448,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 4,
+          "id": "df66734905c5927196d26632",
+          "isbn": "9787508647357",
+          "title": "未来简史",
+          "distance": 1.1969747952422445,
+          "relevance_score": 0.3428439960477117,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        }
+      ],
+      "returned": 4,
+      "metrics": {
+        "recall@1": 0.5,
+        "precision@1": 1.0,
+        "hit@1": 1,
+        "recall@3": 1.0,
+        "precision@3": 0.6666666666666666,
+        "hit@3": 1,
+        "recall@5": 1.0,
+        "precision@5": 0.4,
+        "hit@5": 1,
+        "recall@10": 1.0,
+        "precision@10": 0.2,
+        "hit@10": 1,
+        "mrr@10": 1.0
+      },
+      "gold_ranks": {
+        "9787111407010": 1,
+        "9787040406641": 2
+      },
+      "latency_ms": {
+        "n": 3,
+        "mean": 24.566640333333112,
+        "p50": 24.385640999998515,
+        "p95": 26.293957800000456
+      },
+      "intent": {
+        "expression": null,
+        "positive": "一串数据库操作要么全成，要么全撤，这个去哪儿学？",
+        "negative": [],
+        "filters": {
+          "category": "",
+          "available": false,
+          "material_type": ""
+        },
+        "unknown": [
+          "一串数据库操作要么全成",
+          "要么全撤",
+          "这个去哪儿学？"
+        ],
+        "preferences": [],
+        "unsupported": [],
+        "core": "一串数据库操作要么全成要么全撤这个去哪儿学",
+        "topic_expansions": [],
+        "labels": [],
+        "facet_only": false
+      },
+      "gold_trace": {
+        "9787111407010": {
+          "accepted": true,
+          "distance": 1.0201140342165558,
+          "score": 0.5081560631543571
+        },
+        "9787040406641": {
+          "accepted": true,
+          "distance": 1.0369624987549089,
+          "score": 0.5035449507574853
+        }
+      }
+    },
+    {
+      "query_id": "Q18",
+      "q": "想看那种写未来机器有了智能，人该怎么跟它们划道德界线的故事",
+      "category": "口语改写",
+      "purpose": "用伦理两难改写题材",
+      "base_intent_id": "I02",
+      "filters": {},
+      "gold": [
+        "9787532776774",
+        "9787573500610",
+        "9787544291170"
+      ],
+      "reason": "分别讨论机器责任、陪伴关系与身份、仿生人生命价值，三者主题均涉及伦理。",
+      "samples_ms": [
+        24.27648200000121,
+        23.07871100000014,
+        26.664671999999
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "id": "176ba256bf1234157955941e",
+          "isbn": "9787532776774",
+          "title": "我，机器人",
+          "distance": 0.8638240178132964,
+          "relevance_score": 0.5855234402748027,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 2,
+          "id": "c30b14f42245d37796f2f8a9",
+          "isbn": "9787302423287",
+          "title": "机器学习",
+          "distance": 0.9746968071503288,
+          "relevance_score": 0.49771985408674047,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 3,
+          "id": "f52696c2e9e75b17fbd47db8",
+          "isbn": "9787121407390",
+          "title": "人工智能：一种现代的方法",
+          "distance": 0.9875847318368092,
+          "relevance_score": 0.4821284665834914,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 4,
+          "id": "df66734905c5927196d26632",
+          "isbn": "9787508647357",
+          "title": "未来简史",
+          "distance": 1.0141206457222551,
+          "relevance_score": 0.47654472836525563,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 5,
+          "id": "31d652265370927e43a4abca",
+          "isbn": "9787544291170",
+          "title": "仿生人会梦见电子羊吗？",
+          "distance": 1.0091052709170287,
+          "relevance_score": 0.46483683201815906,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 6,
+          "id": "b94074d3be6944ca91991cb7",
+          "isbn": "9787573500610",
+          "title": "克拉拉与太阳",
+          "distance": 1.0420622618832887,
+          "relevance_score": 0.4630624702068501,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 7,
+          "id": "30beccf04bb17b8a97d75046",
+          "isbn": "9787536692930",
+          "title": "三体",
+          "distance": 1.0480404991897199,
+          "relevance_score": 0.41747741513177083,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 8,
+          "id": "72a6a1909553e8684efae455",
+          "isbn": "9787115614025",
+          "title": "动手学深度学习",
+          "distance": 1.0606116631601672,
+          "relevance_score": 0.40482069498471174,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 9,
+          "id": "ca4966c493e7c8b537172b6f",
+          "isbn": "9787115428028",
+          "title": "统计学习方法",
+          "distance": 1.1045826369805853,
+          "relevance_score": 0.39995494377632707,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 10,
+          "id": "5252b1b5aac0d2d26dd92beb",
+          "isbn": "JNL-006-2026-01",
+          "title": "科幻世界 · 2026年第1期",
+          "distance": 1.0998294501683117,
+          "relevance_score": 0.39190229473071725,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 11,
+          "id": "ec7a2f06e819eb291638ffce",
+          "isbn": "9787115461476",
+          "title": "深度学习",
+          "distance": 1.0825621132397096,
+          "relevance_score": 0.39163547363020373,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 12,
+          "id": "4ef06ff751f87d84bccf5e13",
+          "isbn": "JNL-006-2026-02",
+          "title": "科幻世界 · 2026年第2期",
+          "distance": 1.1096713046495699,
+          "relevance_score": 0.38646589850443036,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        }
+      ],
+      "returned": 12,
+      "metrics": {
+        "recall@1": 0.3333333333333333,
+        "precision@1": 1.0,
+        "hit@1": 1,
+        "recall@3": 0.3333333333333333,
+        "precision@3": 0.3333333333333333,
+        "hit@3": 1,
+        "recall@5": 0.6666666666666666,
+        "precision@5": 0.4,
+        "hit@5": 1,
+        "recall@10": 1.0,
+        "precision@10": 0.3,
+        "hit@10": 1,
+        "mrr@10": 1.0
+      },
+      "gold_ranks": {
+        "9787532776774": 1,
+        "9787573500610": 6,
+        "9787544291170": 5
+      },
+      "latency_ms": {
+        "n": 3,
+        "mean": 24.67328833333345,
+        "p50": 24.27648200000121,
+        "p95": 26.425852999999222
+      },
+      "intent": {
+        "expression": null,
+        "positive": "想看那种写未来机器有了智能，人该怎么跟它们划道德界线的故事",
+        "negative": [],
+        "filters": {
+          "category": "",
+          "available": false,
+          "material_type": ""
+        },
+        "unknown": [
+          "想看那种写未来机器有了智能",
+          "人该怎么跟它们划道德界线的故事"
+        ],
+        "preferences": [],
+        "unsupported": [],
+        "core": "那种写未来机器有了智能人该怎么跟它们划道德界线故事",
+        "topic_expansions": [],
+        "labels": [],
+        "facet_only": false
+      },
+      "gold_trace": {
+        "9787532776774": {
+          "accepted": true,
+          "distance": 0.8638240178132964,
+          "score": 0.5855234402748027
+        },
+        "9787573500610": {
+          "accepted": true,
+          "distance": 1.0420622618832887,
+          "score": 0.4630624702068501
+        },
+        "9787544291170": {
+          "accepted": true,
+          "distance": 1.0091052709170287,
+          "score": 0.46483683201815906
+        }
+      }
+    },
+    {
+      "query_id": "Q19",
+      "q": "连光都逃不出来的那种天体，有没有给外行看的书？",
+      "category": "口语改写",
+      "purpose": "用现象代替术语",
+      "base_intent_id": "I03",
+      "filters": {},
+      "gold": [
+        "CAT-0078"
+      ],
+      "reason": "《时间简史》明确介绍黑洞，仅涉及宇宙不算。",
+      "samples_ms": [
+        21.476503999998897,
+        22.97374299999788,
+        21.957039000000123
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "id": "30beccf04bb17b8a97d75046",
+          "isbn": "9787536692930",
+          "title": "三体",
+          "distance": 1.00712499160028,
+          "relevance_score": 0.24642481282353396,
+          "match_reasons": [
+            "语义相近"
+          ]
+        }
+      ],
+      "returned": 1,
+      "metrics": {
+        "recall@1": 0.0,
+        "precision@1": 0.0,
+        "hit@1": 0,
+        "recall@3": 0.0,
+        "precision@3": 0.0,
+        "hit@3": 0,
+        "recall@5": 0.0,
+        "precision@5": 0.0,
+        "hit@5": 0,
+        "recall@10": 0.0,
+        "precision@10": 0.0,
+        "hit@10": 0,
+        "mrr@10": 0
+      },
+      "gold_ranks": {
+        "CAT-0078": null
+      },
+      "latency_ms": {
+        "n": 3,
+        "mean": 22.135761999998966,
+        "p50": 21.957039000000123,
+        "p95": 22.872072599998106
+      },
+      "intent": {
+        "expression": null,
+        "positive": "连光都逃不出来的那种天体，有没有给外行看的书？",
+        "negative": [],
+        "filters": {
+          "category": "",
+          "available": false,
+          "material_type": ""
+        },
+        "unknown": [
+          "连光都逃不出来的那种天体",
+          "有没有给外行看的书？"
+        ],
+        "preferences": [],
+        "unsupported": [],
+        "core": "连光都逃不出来那种天体给外行看",
+        "topic_expansions": [],
+        "labels": [],
+        "facet_only": false
+      },
+      "gold_trace": {
+        "CAT-0078": {
+          "accepted": true,
+          "distance": 1.1164409270350082,
+          "score": null
+        }
+      }
+    },
+    {
+      "query_id": "Q20",
+      "q": "有没有凡人一路吃苦慢慢修成仙的故事？",
+      "category": "口语改写",
+      "purpose": "口语描述修行成长",
+      "base_intent_id": "I04",
+      "filters": {},
+      "gold": [
+        "CAT-0007",
+        "CAT-0009"
+      ],
+      "reason": "韩立、王林均平凡起步且有修仙与逆境标签。",
+      "samples_ms": [
+        21.935777999999573,
+        21.330608999999612,
+        20.07981099999867
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "id": "6efe65422c2c1c3f829ec1d5",
+          "isbn": "CAT-0007",
+          "title": "凡人修仙传",
+          "distance": 0.8833286751243438,
+          "relevance_score": 0.5277062116241061,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 2,
+          "id": "d1894ef14db6b7a9312a86d6",
+          "isbn": "CAT-0001",
+          "title": "斗破苍穹",
+          "distance": 1.048108502231433,
+          "relevance_score": 0.3971384303726022,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 3,
+          "id": "617a42a45509e54d0910501e",
+          "isbn": "CAT-0028",
+          "title": "西游记",
+          "distance": 1.087610191484657,
+          "relevance_score": 0.3774016854893641,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 4,
+          "id": "c8406defed5be4b6c81fa547",
+          "isbn": "CAT-0011",
+          "title": "射雕英雄传",
+          "distance": 1.130152387450242,
+          "relevance_score": 0.35373837957262144,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 5,
+          "id": "176ba256bf1234157955941e",
+          "isbn": "9787532776774",
+          "title": "我，机器人",
+          "distance": 1.1445327081768655,
+          "relevance_score": 0.3516335424245919,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 6,
+          "id": "fbb4a96822e8d7fa06dc4702",
+          "isbn": "CAT-0041",
+          "title": "追风筝的人",
+          "distance": 1.134584176006254,
+          "relevance_score": 0.3510785368056238,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 7,
+          "id": "5e56d4c297c40aff3799f1d1",
+          "isbn": "CAT-0065",
+          "title": "何以笙箫默",
+          "distance": 1.149091858539351,
+          "relevance_score": 0.34406896138633597,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 8,
+          "id": "8655d5e1868ddfc94a113d1a",
+          "isbn": "9787544270878",
+          "title": "解忧杂货店",
+          "distance": 1.158651750724315,
+          "relevance_score": 0.3378178628433125,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 9,
+          "id": "b2bd2534229942b05d2084a3",
+          "isbn": "CAT-0066",
+          "title": "微微一笑很倾城",
+          "distance": 1.161422802363102,
+          "relevance_score": 0.3362106012452024,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 10,
+          "id": "d3aa3bf36e5a4fe4d2e3c704",
+          "isbn": "CAT-0060",
+          "title": "长安十二时辰",
+          "distance": 1.1709727310650921,
+          "relevance_score": 0.3307212323833719,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        }
+      ],
+      "returned": 10,
+      "metrics": {
+        "recall@1": 0.5,
+        "precision@1": 1.0,
+        "hit@1": 1,
+        "recall@3": 0.5,
+        "precision@3": 0.3333333333333333,
+        "hit@3": 1,
+        "recall@5": 0.5,
+        "precision@5": 0.2,
+        "hit@5": 1,
+        "recall@10": 0.5,
+        "precision@10": 0.1,
+        "hit@10": 1,
+        "mrr@10": 1.0
+      },
+      "gold_ranks": {
+        "CAT-0007": 1,
+        "CAT-0009": null
+      },
+      "latency_ms": {
+        "n": 3,
+        "mean": 21.11539933333262,
+        "p50": 21.330608999999612,
+        "p95": 21.875261099999577
+      },
+      "intent": {
+        "expression": null,
+        "positive": "有没有凡人一路吃苦慢慢修成仙的故事？",
+        "negative": [],
+        "filters": {
+          "category": "",
+          "available": false,
+          "material_type": ""
+        },
+        "unknown": [
+          "有没有凡人一路吃苦慢慢修成仙的故事？"
+        ],
+        "preferences": [],
+        "unsupported": [],
+        "core": "凡人一路吃苦慢慢修成仙故事",
+        "topic_expansions": [],
+        "labels": [],
+        "facet_only": false
+      },
+      "gold_trace": {
+        "CAT-0007": {
+          "accepted": true,
+          "distance": 0.8833286751243438,
+          "score": 0.5277062116241061
+        },
+        "CAT-0009": {
+          "accepted": true,
+          "distance": 0.9424188359940552,
+          "score": 0.2779616843909025
+        }
+      }
+    },
+    {
+      "query_id": "Q21",
+      "q": "跟人说自己啥感受、想要啥，怎么开口才不像在怪人家？",
+      "category": "口语改写",
+      "purpose": "用冲突场景代替术语",
+      "base_intent_id": "I05",
+      "filters": {},
+      "gold": [
+        "CAT-0086"
+      ],
+      "reason": "明确讲感受、需要和请求，自我接纳不是该方法。",
+      "samples_ms": [
+        23.791539999997724,
+        23.307987999999114,
+        22.78855799999846
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "id": "e6bfebd9a5bd4b8a37613ba3",
+          "isbn": "CAT-0086",
+          "title": "非暴力沟通",
+          "distance": 1.042815418616564,
+          "relevance_score": 0.42943448674147056,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 2,
+          "id": "7517f6ea479b73fdc2727fbf",
+          "isbn": "9787508649347",
+          "title": "思考，快与慢",
+          "distance": 1.1008348225863362,
+          "relevance_score": 0.38201688212153423,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 3,
+          "id": "77d3f40b08346add8f4583d3",
+          "isbn": "CAT-0009",
+          "title": "仙逆",
+          "distance": 1.16026223144935,
+          "relevance_score": 0.3499915377395187,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 4,
+          "id": "3988fe195291edadda28b60c",
+          "isbn": "CAT-0012",
+          "title": "神雕侠侣",
+          "distance": 1.164144103498992,
+          "relevance_score": 0.3479901169854198,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 5,
+          "id": "6efe65422c2c1c3f829ec1d5",
+          "isbn": "CAT-0007",
+          "title": "凡人修仙传",
+          "distance": 1.1724198918336304,
+          "relevance_score": 0.3422815275191611,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 6,
+          "id": "582e6b79c3044dec4892053f",
+          "isbn": "9787115374965",
+          "title": "被讨厌的勇气",
+          "distance": 1.0185255337252397,
+          "relevance_score": 0.2406514342874289,
+          "match_reasons": [
+            "语义相近"
+          ]
+        }
+      ],
+      "returned": 6,
+      "metrics": {
+        "recall@1": 1.0,
+        "precision@1": 1.0,
+        "hit@1": 1,
+        "recall@3": 1.0,
+        "precision@3": 0.3333333333333333,
+        "hit@3": 1,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "hit@5": 1,
+        "recall@10": 1.0,
+        "precision@10": 0.1,
+        "hit@10": 1,
+        "mrr@10": 1.0
+      },
+      "gold_ranks": {
+        "CAT-0086": 1
+      },
+      "latency_ms": {
+        "n": 3,
+        "mean": 23.296028666665098,
+        "p50": 23.307987999999114,
+        "p95": 23.743184799997863
+      },
+      "intent": {
+        "expression": null,
+        "positive": "跟人说自己啥感受、想要啥，怎么开口才不像在怪人家？",
+        "negative": [],
+        "filters": {
+          "category": "",
+          "available": false,
+          "material_type": ""
+        },
+        "unknown": [
+          "跟人说自己啥感受、想要啥",
+          "怎么开口才不像在怪人家？"
+        ],
+        "preferences": [],
+        "unsupported": [],
+        "core": "跟人说自己啥感受想要啥怎么开口才不像在怪人家",
+        "topic_expansions": [],
+        "labels": [],
+        "facet_only": false
+      },
+      "gold_trace": {
+        "CAT-0086": {
+          "accepted": true,
+          "distance": 1.042815418616564,
+          "score": 0.42943448674147056
+        }
+      }
+    },
+    {
+      "query_id": "Q22",
+      "q": "神经网络光看公式太抽象了，想跟着敲代码跑起来",
+      "category": "口语改写",
+      "purpose": "从学习困难表达实践需求",
+      "base_intent_id": "I06",
+      "filters": {},
+      "gold": [
+        "9787115614025"
+      ],
+      "reason": "《动手学深度学习》明确提供可运行代码。",
+      "samples_ms": [
+        22.63235100000216,
+        25.546138999999357,
+        23.18291799999983
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "id": "72a6a1909553e8684efae455",
+          "isbn": "9787115614025",
+          "title": "动手学深度学习",
+          "distance": 1.0092365642368597,
+          "relevance_score": 0.5476147263551506,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 2,
+          "id": "ec7a2f06e819eb291638ffce",
+          "isbn": "9787115461476",
+          "title": "深度学习",
+          "distance": 1.0243378129915826,
+          "relevance_score": 0.5167704303813283,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 3,
+          "id": "c30b14f42245d37796f2f8a9",
+          "isbn": "9787302423287",
+          "title": "机器学习",
+          "distance": 1.093434250759455,
+          "relevance_score": 0.44762715205607784,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 4,
+          "id": "0bbd4561dfd38d6d4c5fa8e7",
+          "isbn": "CAT-0057",
+          "title": "嫌疑人X的献身",
+          "distance": 1.1332724525365805,
+          "relevance_score": 0.3692577071556603,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 5,
+          "id": "b2bd2534229942b05d2084a3",
+          "isbn": "CAT-0066",
+          "title": "微微一笑很倾城",
+          "distance": 1.188991259647637,
+          "relevance_score": 0.3529949709773123,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 6,
+          "id": "d3d9ac3f68d5ee694034736d",
+          "isbn": "9787040406641",
+          "title": "数据库系统概论",
+          "distance": 1.1632794300113785,
+          "relevance_score": 0.3497772167434444,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        }
+      ],
+      "returned": 6,
+      "metrics": {
+        "recall@1": 1.0,
+        "precision@1": 1.0,
+        "hit@1": 1,
+        "recall@3": 1.0,
+        "precision@3": 0.3333333333333333,
+        "hit@3": 1,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "hit@5": 1,
+        "recall@10": 1.0,
+        "precision@10": 0.1,
+        "hit@10": 1,
+        "mrr@10": 1.0
+      },
+      "gold_ranks": {
+        "9787115614025": 1
+      },
+      "latency_ms": {
+        "n": 3,
+        "mean": 23.787136000000448,
+        "p50": 23.18291799999983,
+        "p95": 25.309816899999404
+      },
+      "intent": {
+        "expression": null,
+        "positive": "神经网络光看公式太抽象了，想跟着敲代码跑起来",
+        "negative": [],
+        "filters": {
+          "category": "",
+          "available": false,
+          "material_type": ""
+        },
+        "unknown": [
+          "神经网络光看公式太抽象了",
+          "想跟着敲代码跑起来"
+        ],
+        "preferences": [],
+        "unsupported": [],
+        "core": "神经网络光看公式太抽象了想跟着敲代码跑起来",
+        "topic_expansions": [],
+        "labels": [],
+        "facet_only": false
+      },
+      "gold_trace": {
+        "9787115614025": {
+          "accepted": true,
+          "distance": 1.0092365642368597,
+          "score": 0.5476147263551506
+        }
+      }
+    },
+    {
+      "query_id": "Q23",
+      "q": "想读个故事，讲阿富汗小时候的好朋友，长大了想弥补当年的错",
+      "category": "口语改写",
+      "purpose": "用情节代替主题词",
+      "base_intent_id": "I07",
+      "filters": {},
+      "gold": [
+        "CAT-0041"
+      ],
+      "reason": "阿米尔与哈桑的故事满足地点和救赎主题。",
+      "samples_ms": [
+        24.251543000001874,
+        23.821720000000823,
+        23.56821399999731
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "id": "fbb4a96822e8d7fa06dc4702",
+          "isbn": "CAT-0041",
+          "title": "追风筝的人",
+          "distance": 0.9462058992326139,
+          "relevance_score": 0.5804927933680579,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 2,
+          "id": "8655d5e1868ddfc94a113d1a",
+          "isbn": "9787544270878",
+          "title": "解忧杂货店",
+          "distance": 1.0354727423173469,
+          "relevance_score": 0.40401395411546237,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 3,
+          "id": "617a42a45509e54d0910501e",
+          "isbn": "CAT-0028",
+          "title": "西游记",
+          "distance": 1.0726654960861737,
+          "relevance_score": 0.3841014224498093,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        }
+      ],
+      "returned": 3,
+      "metrics": {
+        "recall@1": 1.0,
+        "precision@1": 1.0,
+        "hit@1": 1,
+        "recall@3": 1.0,
+        "precision@3": 0.3333333333333333,
+        "hit@3": 1,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "hit@5": 1,
+        "recall@10": 1.0,
+        "precision@10": 0.1,
+        "hit@10": 1,
+        "mrr@10": 1.0
+      },
+      "gold_ranks": {
+        "CAT-0041": 1
+      },
+      "latency_ms": {
+        "n": 3,
+        "mean": 23.880492333333336,
+        "p50": 23.821720000000823,
+        "p95": 24.20856070000177
+      },
+      "intent": {
+        "expression": null,
+        "positive": "想读个故事，讲阿富汗小时候的好朋友，长大了想弥补当年的错",
+        "negative": [],
+        "filters": {
+          "category": "",
+          "available": false,
+          "material_type": ""
+        },
+        "unknown": [
+          "想读个故事",
+          "讲阿富汗小时候的好朋友",
+          "长大了想弥补当年的错"
+        ],
+        "preferences": [],
+        "unsupported": [],
+        "core": "个故事讲阿富汗小时候好朋友长大了想弥补当年错",
+        "topic_expansions": [],
+        "labels": [],
+        "facet_only": false
+      },
+      "gold_trace": {
+        "CAT-0041": {
+          "accepted": true,
+          "distance": 0.9462058992326139,
+          "score": 0.5804927933680579
+        }
+      }
+    },
+    {
+      "query_id": "Q24",
+      "q": "平时写程序，想订点讲怎么做软件的杂志",
+      "category": "口语改写",
+      "purpose": "用职业场景表达订阅需求",
+      "base_intent_id": "I08",
+      "filters": {
+        "material_type": "journal"
+      },
+      "gold": [
+        "JNL-013-2026-01",
+        "JNL-013-2026-02"
+      ],
+      "reason": "《程序员》两期均列软件开发。",
+      "samples_ms": [
+        18.516526999999172,
+        17.13248600000128,
+        17.97868200000252
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "id": "41b7bcd11b0aa6dca7aa8ce6",
+          "isbn": "JNL-013-2026-01",
+          "title": "程序员 · 2026年第1期",
+          "distance": 0.8804720473206593,
+          "relevance_score": 0.4949286872748264,
+          "match_reasons": [
+            "主题或简介相关",
+            "符合查询条件"
+          ]
+        },
+        {
+          "rank": 2,
+          "id": "93df19cb5e90e9b825aa3ac5",
+          "isbn": "JNL-013-2026-02",
+          "title": "程序员 · 2026年第2期",
+          "distance": 0.8944300715100878,
+          "relevance_score": 0.48873515559769953,
+          "match_reasons": [
+            "主题或简介相关",
+            "符合查询条件"
+          ]
+        }
+      ],
+      "returned": 2,
+      "metrics": {
+        "recall@1": 0.5,
+        "precision@1": 1.0,
+        "hit@1": 1,
+        "recall@3": 1.0,
+        "precision@3": 0.6666666666666666,
+        "hit@3": 1,
+        "recall@5": 1.0,
+        "precision@5": 0.4,
+        "hit@5": 1,
+        "recall@10": 1.0,
+        "precision@10": 0.2,
+        "hit@10": 1,
+        "mrr@10": 1.0
+      },
+      "gold_ranks": {
+        "JNL-013-2026-01": 1,
+        "JNL-013-2026-02": 2
+      },
+      "latency_ms": {
+        "n": 3,
+        "mean": 17.875898333334323,
+        "p50": 17.97868200000252,
+        "p95": 18.462742499999507
+      },
+      "intent": {
+        "expression": {
+          "op": "and",
+          "args": [
+            {
+              "field": "format",
+              "value": "journal"
+            },
+            {
+              "field": "domain",
+              "value": "软件"
+            }
+          ]
+        },
+        "positive": "平时写程序，想订点讲怎么做软件的杂志",
+        "negative": [],
+        "filters": {
+          "category": "",
+          "available": false,
+          "material_type": "journal"
+        },
+        "unknown": [
+          "平时写程序"
+        ],
+        "preferences": [],
+        "unsupported": [],
+        "core": "平时写程序想订点讲怎么做",
+        "topic_expansions": [
+          "编程",
+          "程序设计"
+        ],
+        "labels": [
+          "杂志",
+          "软件"
+        ],
+        "facet_only": false
+      },
+      "gold_trace": {
+        "JNL-013-2026-01": {
+          "accepted": true,
+          "distance": 0.8804720473206593,
+          "score": 0.4949286872748264
+        },
+        "JNL-013-2026-02": {
+          "accepted": true,
+          "distance": 0.8944300715100878,
+          "score": 0.48873515559769953
+        }
+      }
+    },
+    {
+      "query_id": "Q25",
+      "q": "既讲 SQL 又讲并发控制的书",
+      "category": "复合条件",
+      "purpose": "AND 同书双主题",
+      "base_intent_id": null,
+      "filters": {},
+      "gold": [
+        "9787111407010"
+      ],
+      "reason": "《概论》有事务但馆藏说明未明确并发控制。",
+      "samples_ms": [
+        17.14838399999863,
+        17.682587000003025,
+        16.86427000000279
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "id": "1f1255028ec2aeb00d5acffe",
+          "isbn": "9787111407010",
+          "title": "数据库系统概念",
+          "distance": 0.9061648024598664,
+          "relevance_score": 0.503858203248517,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        }
+      ],
+      "returned": 1,
+      "metrics": {
+        "recall@1": 1.0,
+        "precision@1": 1.0,
+        "hit@1": 1,
+        "recall@3": 1.0,
+        "precision@3": 0.3333333333333333,
+        "hit@3": 1,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "hit@5": 1,
+        "recall@10": 1.0,
+        "precision@10": 0.1,
+        "hit@10": 1,
+        "mrr@10": 1.0
+      },
+      "gold_ranks": {
+        "9787111407010": 1
+      },
+      "latency_ms": {
+        "n": 3,
+        "mean": 17.23174700000148,
+        "p50": 17.14838399999863,
+        "p95": 17.629166700002585
+      },
+      "intent": {
+        "expression": {
+          "op": "and",
+          "args": [
+            {
+              "field": "topic",
+              "value": "SQL"
+            },
+            {
+              "field": "topic",
+              "value": "并发控制"
+            }
+          ]
+        },
+        "positive": "既讲 SQL 又讲并发控制的书",
+        "negative": [],
+        "filters": {
+          "category": "",
+          "available": false,
+          "material_type": ""
+        },
+        "unknown": [],
+        "preferences": [],
+        "unsupported": [],
+        "core": "既讲sql又讲并发控制",
+        "topic_expansions": [],
+        "labels": [],
+        "facet_only": false
+      },
+      "gold_trace": {
+        "9787111407010": {
+          "accepted": true,
+          "distance": 0.9061648024598664,
+          "score": 0.503858203248517
+        }
+      }
+    },
+    {
+      "query_id": "Q26",
+      "q": "既是奇幻又带悬疑的小说",
+      "category": "复合条件",
+      "purpose": "AND 跨分类题材",
+      "base_intent_id": null,
+      "filters": {},
+      "gold": [
+        "CAT-0006"
+      ],
+      "reason": "《诡秘之主》主题同时列奇幻、悬疑。",
+      "samples_ms": [
+        17.584763999998643,
+        18.786813000001956,
+        16.539788999999416
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "id": "2df593df4f21d3b60b056361",
+          "isbn": "CAT-0006",
+          "title": "诡秘之主",
+          "distance": 0.8798414468303242,
+          "relevance_score": 0.3234182511324312,
+          "match_reasons": [
+            "符合查询条件"
+          ]
+        }
+      ],
+      "returned": 1,
+      "metrics": {
+        "recall@1": 1.0,
+        "precision@1": 1.0,
+        "hit@1": 1,
+        "recall@3": 1.0,
+        "precision@3": 0.3333333333333333,
+        "hit@3": 1,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "hit@5": 1,
+        "recall@10": 1.0,
+        "precision@10": 0.1,
+        "hit@10": 1,
+        "mrr@10": 1.0
+      },
+      "gold_ranks": {
+        "CAT-0006": 1
+      },
+      "latency_ms": {
+        "n": 3,
+        "mean": 17.637122000000005,
+        "p50": 17.584763999998643,
+        "p95": 18.666608100001625
+      },
+      "intent": {
+        "expression": {
+          "op": "and",
+          "args": [
+            {
+              "field": "genre",
+              "value": "奇幻"
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "field": "format",
+                  "value": "novel"
+                },
+                {
+                  "field": "genre",
+                  "value": "悬疑"
+                }
+              ]
+            }
+          ]
+        },
+        "positive": "既是奇幻又带悬疑的小说",
+        "negative": [],
+        "filters": {
+          "category": "",
+          "available": false,
+          "material_type": ""
+        },
+        "unknown": [],
+        "preferences": [],
+        "unsupported": [],
+        "core": "既是又带",
+        "topic_expansions": [],
+        "labels": [
+          "奇幻",
+          "小说",
+          "悬疑"
+        ],
+        "facet_only": false
+      },
+      "gold_trace": {
+        "CAT-0006": {
+          "accepted": true,
+          "distance": 0.8798414468303242,
+          "score": 0.3234182511324312
+        }
+      }
+    },
+    {
+      "query_id": "Q27",
+      "q": "武侠或者修仙小说",
+      "category": "复合条件",
+      "purpose": "OR 同大类子类型",
+      "base_intent_id": null,
+      "filters": {},
+      "gold": [
+        "CAT-0011",
+        "CAT-0012",
+        "CAT-0007",
+        "CAT-0009"
+      ],
+      "reason": "按武侠、修仙标签并集，泛江湖或玄幻不算。",
+      "samples_ms": [
+        15.752682999998768,
+        23.00670900000057,
+        15.552969999998112
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "id": "6efe65422c2c1c3f829ec1d5",
+          "isbn": "CAT-0007",
+          "title": "凡人修仙传",
+          "distance": 0.8370445732813798,
+          "relevance_score": 0.35125188165579746,
+          "match_reasons": [
+            "符合查询条件"
+          ]
+        },
+        {
+          "rank": 2,
+          "id": "77d3f40b08346add8f4583d3",
+          "isbn": "CAT-0009",
+          "title": "仙逆",
+          "distance": 0.8843601847307432,
+          "relevance_score": 0.32637105344907935,
+          "match_reasons": [
+            "符合查询条件"
+          ]
+        },
+        {
+          "rank": 3,
+          "id": "3988fe195291edadda28b60c",
+          "isbn": "CAT-0012",
+          "title": "神雕侠侣",
+          "distance": 0.8724245802095342,
+          "relevance_score": 0.32585303688800876,
+          "match_reasons": [
+            "符合查询条件"
+          ]
+        },
+        {
+          "rank": 4,
+          "id": "c8406defed5be4b6c81fa547",
+          "isbn": "CAT-0011",
+          "title": "射雕英雄传",
+          "distance": 0.9180989842659887,
+          "relevance_score": 0.3053254980742395,
+          "match_reasons": [
+            "符合查询条件"
+          ]
+        }
+      ],
+      "returned": 4,
+      "metrics": {
+        "recall@1": 0.25,
+        "precision@1": 1.0,
+        "hit@1": 1,
+        "recall@3": 0.75,
+        "precision@3": 1.0,
+        "hit@3": 1,
+        "recall@5": 1.0,
+        "precision@5": 0.8,
+        "hit@5": 1,
+        "recall@10": 1.0,
+        "precision@10": 0.4,
+        "hit@10": 1,
+        "mrr@10": 1.0
+      },
+      "gold_ranks": {
+        "CAT-0011": 4,
+        "CAT-0012": 3,
+        "CAT-0007": 1,
+        "CAT-0009": 2
+      },
+      "latency_ms": {
+        "n": 3,
+        "mean": 18.104120666665818,
+        "p50": 15.752682999998768,
+        "p95": 22.28130640000039
+      },
+      "intent": {
+        "expression": {
+          "op": "and",
+          "args": [
+            {
+              "op": "or",
+              "args": [
+                {
+                  "field": "genre",
+                  "value": "武侠"
+                },
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "field": "format",
+                      "value": "novel"
+                    },
+                    {
+                      "field": "genre",
+                      "value": "修仙"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "field": "format",
+              "value": "novel"
+            }
+          ]
+        },
+        "positive": "武侠或者修仙小说",
+        "negative": [],
+        "filters": {
+          "category": "",
+          "available": false,
+          "material_type": ""
+        },
+        "unknown": [],
+        "preferences": [],
+        "unsupported": [],
+        "core": "",
+        "topic_expansions": [],
+        "labels": [
+          "武侠",
+          "小说",
+          "修仙"
+        ],
+        "facet_only": true
+      },
+      "gold_trace": {
+        "CAT-0011": {
+          "accepted": true,
+          "distance": 0.9180989842659887,
+          "score": 0.3053254980742395
+        },
+        "CAT-0012": {
+          "accepted": true,
+          "distance": 0.8724245802095342,
+          "score": 0.32585303688800876
+        },
+        "CAT-0007": {
+          "accepted": true,
+          "distance": 0.8370445732813798,
+          "score": 0.35125188165579746
+        },
+        "CAT-0009": {
+          "accepted": true,
+          "distance": 0.8843601847307432,
+          "score": 0.32637105344907935
+        }
+      }
+    },
+    {
+      "query_id": "Q28",
+      "q": "想学 Python 或 JavaScript，任选一种入门就行",
+      "category": "复合条件",
+      "purpose": "OR 有一支缺藏",
+      "base_intent_id": null,
+      "filters": {},
+      "gold": [
+        "9787115546081"
+      ],
+      "reason": "Python 项目教材满足其一，无 JavaScript 专题。",
+      "samples_ms": [
+        17.208823999997236,
+        19.391421999998215,
+        16.81594700000133
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "id": "362e0a6f1c565df3e84a7a8d",
+          "isbn": "9787115546081",
+          "title": "Python编程：从入门到实践",
+          "distance": 0.7294058793370445,
+          "relevance_score": 0.6177647912798073,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        }
+      ],
+      "returned": 1,
+      "metrics": {
+        "recall@1": 1.0,
+        "precision@1": 1.0,
+        "hit@1": 1,
+        "recall@3": 1.0,
+        "precision@3": 0.3333333333333333,
+        "hit@3": 1,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "hit@5": 1,
+        "recall@10": 1.0,
+        "precision@10": 0.1,
+        "hit@10": 1,
+        "mrr@10": 1.0
+      },
+      "gold_ranks": {
+        "9787115546081": 1
+      },
+      "latency_ms": {
+        "n": 3,
+        "mean": 17.805397666665595,
+        "p50": 17.208823999997236,
+        "p95": 19.173162199998117
+      },
+      "intent": {
+        "expression": {
+          "op": "or",
+          "args": [
+            {
+              "field": "topic",
+              "value": "python"
+            },
+            {
+              "field": "topic",
+              "value": "javascript"
+            }
+          ]
+        },
+        "positive": "想学 Python 或 JavaScript，任选一种入门就行",
+        "negative": [],
+        "filters": {
+          "category": "",
+          "available": false,
+          "material_type": ""
+        },
+        "unknown": [
+          "任选一种入门就行"
+        ],
+        "preferences": [],
+        "unsupported": [],
+        "core": "想学python或javascript任选一种入门就行",
+        "topic_expansions": [
+          "基础",
+          "初学者"
+        ],
+        "labels": [],
+        "facet_only": false
+      },
+      "gold_trace": {
+        "9787115546081": {
+          "accepted": true,
+          "distance": 0.7294058793370445,
+          "score": 0.6177647912798073
+        }
+      }
+    },
+    {
+      "query_id": "Q29",
+      "q": "科幻小说，不要人工智能题材",
+      "category": "复合条件",
+      "purpose": "NOT 排除主题",
+      "base_intent_id": null,
+      "filters": {
+        "material_type": "book"
+      },
+      "gold": [
+        "9787536692930",
+        "9787532731725"
+      ],
+      "reason": "仅留外星接触与心理史学，排除智能伙伴、机器人、仿生人。",
+      "samples_ms": [
+        15.878134999997684,
+        14.795101000000699,
+        14.657079999999212
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "id": "9136fcf8f97be28808471927",
+          "isbn": "9787532731725",
+          "title": "银河帝国：基地",
+          "distance": 0.9382765136967657,
+          "relevance_score": 1.6061090507470457,
+          "match_reasons": [
+            "简介或主题中的人物线索匹配",
+            "符合查询条件"
+          ]
+        }
+      ],
+      "returned": 1,
+      "metrics": {
+        "recall@1": 0.5,
+        "precision@1": 1.0,
+        "hit@1": 1,
+        "recall@3": 0.5,
+        "precision@3": 0.3333333333333333,
+        "hit@3": 1,
+        "recall@5": 0.5,
+        "precision@5": 0.2,
+        "hit@5": 1,
+        "recall@10": 0.5,
+        "precision@10": 0.1,
+        "hit@10": 1,
+        "mrr@10": 1.0
+      },
+      "gold_ranks": {
+        "9787536692930": null,
+        "9787532731725": 1
+      },
+      "latency_ms": {
+        "n": 3,
+        "mean": 15.110105333332532,
+        "p50": 14.795101000000699,
+        "p95": 15.769831599997985
+      },
+      "intent": {
+        "expression": {
+          "op": "and",
+          "args": [
+            {
+              "op": "and",
+              "args": [
+                {
+                  "field": "format",
+                  "value": "novel"
+                },
+                {
+                  "field": "genre",
+                  "value": "科幻"
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "field": "topic",
+                  "value": "人工智能"
+                }
+              ]
+            }
+          ]
+        },
+        "positive": "科幻小说",
+        "negative": [
+          "不要人工智能题材"
+        ],
+        "filters": {
+          "category": "",
+          "available": false,
+          "material_type": "book"
+        },
+        "unknown": [],
+        "preferences": [],
+        "unsupported": [],
+        "core": "",
+        "topic_expansions": [],
+        "labels": [
+          "小说",
+          "科幻"
+        ],
+        "facet_only": true
+      },
+      "gold_trace": {
+        "9787536692930": {
+          "accepted": true,
+          "distance": 0.8817164824931685,
+          "score": 0.30999687583948576
+        },
+        "9787532731725": {
+          "accepted": true,
+          "distance": 0.9382765136967657,
+          "score": 1.6061090507470457
+        }
+      }
+    },
+    {
+      "query_id": "Q30",
+      "q": "东野圭吾的书，不要悬疑推理",
+      "category": "复合条件",
+      "purpose": "NOT 作者内排除",
+      "base_intent_id": null,
+      "filters": {},
+      "gold": [
+        "9787544270878"
+      ],
+      "reason": "保留治愈题材，排除数学教师案件。",
+      "samples_ms": [
+        15.30754500000242,
+        15.852972999997661,
+        14.54027600000174
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "id": "8655d5e1868ddfc94a113d1a",
+          "isbn": "9787544270878",
+          "title": "解忧杂货店",
+          "distance": 0.88596441305413,
+          "relevance_score": 3.212257890062035,
+          "match_reasons": [
+            "作者匹配"
+          ]
+        }
+      ],
+      "returned": 1,
+      "metrics": {
+        "recall@1": 1.0,
+        "precision@1": 1.0,
+        "hit@1": 1,
+        "recall@3": 1.0,
+        "precision@3": 0.3333333333333333,
+        "hit@3": 1,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "hit@5": 1,
+        "recall@10": 1.0,
+        "precision@10": 0.1,
+        "hit@10": 1,
+        "mrr@10": 1.0
+      },
+      "gold_ranks": {
+        "9787544270878": 1
+      },
+      "latency_ms": {
+        "n": 3,
+        "mean": 15.233598000000606,
+        "p50": 15.30754500000242,
+        "p95": 15.798430199998137
+      },
+      "intent": {
+        "expression": {
+          "op": "and",
+          "args": [
+            {
+              "field": "author",
+              "value": "东野圭吾"
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "field": "genre",
+                  "value": "悬疑推理"
+                }
+              ]
+            }
+          ]
+        },
+        "positive": "东野圭吾的书",
+        "negative": [
+          "不要悬疑推理"
+        ],
+        "filters": {
+          "category": "",
+          "available": false,
+          "material_type": ""
+        },
+        "unknown": [],
+        "preferences": [],
+        "unsupported": [],
+        "core": "东野圭吾",
+        "topic_expansions": [],
+        "labels": [],
+        "facet_only": false
+      },
+      "gold_trace": {
+        "9787544270878": {
+          "accepted": true,
+          "distance": 0.88596441305413,
+          "score": 3.212257890062035
+        }
+      }
+    },
+    {
+      "query_id": "Q31",
+      "q": "能借的科普或科幻杂志",
+      "category": "复合条件",
+      "purpose": "OR 与可借、期刊过滤",
+      "base_intent_id": null,
+      "filters": {
+        "material_type": "journal",
+        "available": "1"
+      },
+      "gold": [
+        "JNL-008-2026-01",
+        "JNL-008-2026-02",
+        "JNL-006-2026-01",
+        "JNL-006-2026-02"
+      ],
+      "reason": "《博物》《科幻世界》各两期均可借。",
+      "samples_ms": [
+        15.296710000001212,
+        16.194981000001718,
+        15.496673000001238
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "id": "4ef06ff751f87d84bccf5e13",
+          "isbn": "JNL-006-2026-02",
+          "title": "科幻世界 · 2026年第2期",
+          "distance": 0.9521612313217984,
+          "relevance_score": 0.30534986051493684,
+          "match_reasons": [
+            "符合查询条件"
+          ]
+        },
+        {
+          "rank": 2,
+          "id": "5252b1b5aac0d2d26dd92beb",
+          "isbn": "JNL-006-2026-01",
+          "title": "科幻世界 · 2026年第1期",
+          "distance": 0.9523006493607866,
+          "relevance_score": 0.3052834814297537,
+          "match_reasons": [
+            "符合查询条件"
+          ]
+        },
+        {
+          "rank": 3,
+          "id": "958e2c29ffac0c1c5c79f922",
+          "isbn": "JNL-008-2026-02",
+          "title": "博物 · 2026年第2期",
+          "distance": 0.9932601904695579,
+          "relevance_score": 0.2711082069229628,
+          "match_reasons": [
+            "符合查询条件"
+          ]
+        },
+        {
+          "rank": 4,
+          "id": "0c880951ce6f2604f4faa805",
+          "isbn": "JNL-008-2026-01",
+          "title": "博物 · 2026年第1期",
+          "distance": 0.9941813979565629,
+          "relevance_score": 0.27065049540515196,
+          "match_reasons": [
+            "符合查询条件"
+          ]
+        }
+      ],
+      "returned": 4,
+      "metrics": {
+        "recall@1": 0.25,
+        "precision@1": 1.0,
+        "hit@1": 1,
+        "recall@3": 0.75,
+        "precision@3": 1.0,
+        "hit@3": 1,
+        "recall@5": 1.0,
+        "precision@5": 0.8,
+        "hit@5": 1,
+        "recall@10": 1.0,
+        "precision@10": 0.4,
+        "hit@10": 1,
+        "mrr@10": 1.0
+      },
+      "gold_ranks": {
+        "JNL-008-2026-01": 4,
+        "JNL-008-2026-02": 3,
+        "JNL-006-2026-01": 2,
+        "JNL-006-2026-02": 1
+      },
+      "latency_ms": {
+        "n": 3,
+        "mean": 15.66278800000139,
+        "p50": 15.496673000001238,
+        "p95": 16.12515020000167
+      },
+      "intent": {
+        "expression": {
+          "op": "and",
+          "args": [
+            {
+              "field": "available",
+              "value": true
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "field": "domain",
+                      "value": "科普"
+                    },
+                    {
+                      "op": "and",
+                      "args": [
+                        {
+                          "field": "format",
+                          "value": "journal"
+                        },
+                        {
+                          "field": "genre",
+                          "value": "科幻"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "field": "format",
+                  "value": "journal"
+                }
+              ]
+            }
+          ]
+        },
+        "positive": "能借的科普或科幻杂志",
+        "negative": [],
+        "filters": {
+          "category": "",
+          "available": true,
+          "material_type": "journal"
+        },
+        "unknown": [],
+        "preferences": [],
+        "unsupported": [],
+        "core": "能借或",
+        "topic_expansions": [],
+        "labels": [
+          "科普",
+          "杂志",
+          "科幻"
+        ],
+        "facet_only": false
+      },
+      "gold_trace": {
+        "JNL-008-2026-01": {
+          "accepted": true,
+          "distance": 0.9941813979565629,
+          "score": 0.27065049540515196
+        },
+        "JNL-008-2026-02": {
+          "accepted": true,
+          "distance": 0.9932601904695579,
+          "score": 0.2711082069229628
+        },
+        "JNL-006-2026-01": {
+          "accepted": true,
+          "distance": 0.9523006493607866,
+          "score": 0.3052834814297537
+        },
+        "JNL-006-2026-02": {
+          "accepted": true,
+          "distance": 0.9521612313217984,
+          "score": 0.30534986051493684
+        }
+      }
+    },
+    {
+      "query_id": "Q32",
+      "q": "讲婚姻和阶层的爱情小说",
+      "category": "复合条件",
+      "purpose": "AND 限定外国文学",
+      "base_intent_id": null,
+      "filters": {
+        "category": "外国文学"
+      },
+      "gold": [
+        "CAT-0042"
+      ],
+      "reason": "外国文学中伊丽莎白与达西的故事满足三项。",
+      "samples_ms": [
+        15.666267000000289,
+        16.661539000001113,
+        15.183756999999076
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "id": "7784d23a59b974eec84fc94a",
+          "isbn": "CAT-0042",
+          "title": "傲慢与偏见",
+          "distance": 0.9886328708727493,
+          "relevance_score": 0.4771477059416066,
+          "match_reasons": [
+            "主题或简介相关",
+            "符合查询条件"
+          ]
+        }
+      ],
+      "returned": 1,
+      "metrics": {
+        "recall@1": 1.0,
+        "precision@1": 1.0,
+        "hit@1": 1,
+        "recall@3": 1.0,
+        "precision@3": 0.3333333333333333,
+        "hit@3": 1,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "hit@5": 1,
+        "recall@10": 1.0,
+        "precision@10": 0.1,
+        "hit@10": 1,
+        "mrr@10": 1.0
+      },
+      "gold_ranks": {
+        "CAT-0042": 1
+      },
+      "latency_ms": {
+        "n": 3,
+        "mean": 15.837187666666827,
+        "p50": 15.666267000000289,
+        "p95": 16.56201180000103
+      },
+      "intent": {
+        "expression": {
+          "op": "and",
+          "args": [
+            {
+              "field": "format",
+              "value": "novel"
+            },
+            {
+              "field": "genre",
+              "value": "爱情"
+            }
+          ]
+        },
+        "positive": "讲婚姻和阶层的爱情小说",
+        "negative": [],
+        "filters": {
+          "category": "外国文学",
+          "available": false,
+          "material_type": ""
+        },
+        "unknown": [
+          "讲婚姻"
+        ],
+        "preferences": [],
+        "unsupported": [],
+        "core": "讲婚姻阶层",
+        "topic_expansions": [],
+        "labels": [
+          "小说",
+          "爱情"
+        ],
+        "facet_only": false
+      },
+      "gold_trace": {
+        "CAT-0042": {
+          "accepted": true,
+          "distance": 0.9886328708727493,
+          "score": 0.4771477059416066
+        }
+      }
+    },
+    {
+      "query_id": "Q33",
+      "q": "罗",
+      "category": "模糊歧义",
+      "purpose": "单字多字段歧义",
+      "base_intent_id": null,
+      "filters": {},
+      "gold": [
+        "CAT-0029",
+        "CAT-0002",
+        "CAT-0017"
+      ],
+      "reason": "按书名或作者含「罗」处理，包括罗贯中、斗罗大陆、J.K.罗琳，不扩展到正文。",
+      "samples_ms": [
+        16.242519999998706,
+        16.55259599999681,
+        16.60961800000038
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "id": "4b91568b23e2dbec2dcc1d9c",
+          "isbn": "CAT-0029",
+          "title": "三国演义",
+          "distance": 1.1467337329040053,
+          "relevance_score": 3.5712504364550113,
+          "match_reasons": [
+            "作者姓名或姓氏匹配"
+          ]
+        }
+      ],
+      "returned": 1,
+      "metrics": {
+        "recall@1": 0.3333333333333333,
+        "precision@1": 1.0,
+        "hit@1": 1,
+        "recall@3": 0.3333333333333333,
+        "precision@3": 0.3333333333333333,
+        "hit@3": 1,
+        "recall@5": 0.3333333333333333,
+        "precision@5": 0.2,
+        "hit@5": 1,
+        "recall@10": 0.3333333333333333,
+        "precision@10": 0.1,
+        "hit@10": 1,
+        "mrr@10": 1.0
+      },
+      "gold_ranks": {
+        "CAT-0029": 1,
+        "CAT-0002": null,
+        "CAT-0017": null
+      },
+      "latency_ms": {
+        "n": 3,
+        "mean": 16.4682446666653,
+        "p50": 16.55259599999681,
+        "p95": 16.603915800000024
+      },
+      "intent": {
+        "expression": null,
+        "positive": "罗",
+        "negative": [],
+        "filters": {
+          "category": "",
+          "available": false,
+          "material_type": ""
+        },
+        "unknown": [
+          "罗"
+        ],
+        "preferences": [],
+        "unsupported": [],
+        "core": "罗",
+        "topic_expansions": [],
+        "labels": [],
+        "facet_only": false
+      },
+      "gold_trace": {
+        "CAT-0029": {
+          "accepted": true,
+          "distance": 1.1467337329040053,
+          "score": 3.5712504364550113
+        },
+        "CAT-0002": {
+          "accepted": true,
+          "distance": 1.080461320279188,
+          "score": 2.2081508338451385
+        },
+        "CAT-0017": {
+          "accepted": true,
+          "distance": 1.2023973122130789,
+          "score": 2.9385601758956907
+        }
+      }
+    },
+    {
+      "query_id": "Q34",
+      "q": "简史",
+      "category": "模糊歧义",
+      "purpose": "多个标题共享片段",
+      "base_intent_id": null,
+      "filters": {},
+      "gold": [
+        "CAT-0078",
+        "CAT-0079",
+        "9787508634158",
+        "9787508647357"
+      ],
+      "reason": "按标题含简史处理，跨历史与科普。",
+      "samples_ms": [
+        17.46752000000029,
+        16.643991999998775,
+        17.086364999997272
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "id": "a55e114f5c33dea7fd96b04a",
+          "isbn": "CAT-0079",
+          "title": "万物简史",
+          "distance": 0.932452857434077,
+          "relevance_score": 5.421057917932227,
+          "match_reasons": [
+            "书名或编号精确匹配"
+          ]
+        },
+        {
+          "rank": 2,
+          "id": "df66734905c5927196d26632",
+          "isbn": "9787508647357",
+          "title": "未来简史",
+          "distance": 0.9411776648991121,
+          "relevance_score": 5.4157879369736985,
+          "match_reasons": [
+            "书名或编号精确匹配"
+          ]
+        },
+        {
+          "rank": 3,
+          "id": "b1b48174ea412a296a18efb0",
+          "isbn": "9787508634158",
+          "title": "人类简史",
+          "distance": 0.9538007943475131,
+          "relevance_score": 5.410063997374205,
+          "match_reasons": [
+            "书名或编号精确匹配"
+          ]
+        },
+        {
+          "rank": 4,
+          "id": "6a9d03e2fc7544cecd2fc2ff",
+          "isbn": "CAT-0078",
+          "title": "时间简史",
+          "distance": 0.9998585854318109,
+          "relevance_score": 5.388632127551955,
+          "match_reasons": [
+            "书名或编号精确匹配"
+          ]
+        }
+      ],
+      "returned": 4,
+      "metrics": {
+        "recall@1": 0.25,
+        "precision@1": 1.0,
+        "hit@1": 1,
+        "recall@3": 0.75,
+        "precision@3": 1.0,
+        "hit@3": 1,
+        "recall@5": 1.0,
+        "precision@5": 0.8,
+        "hit@5": 1,
+        "recall@10": 1.0,
+        "precision@10": 0.4,
+        "hit@10": 1,
+        "mrr@10": 1.0
+      },
+      "gold_ranks": {
+        "CAT-0078": 4,
+        "CAT-0079": 1,
+        "9787508634158": 3,
+        "9787508647357": 2
+      },
+      "latency_ms": {
+        "n": 3,
+        "mean": 17.06595899999878,
+        "p50": 17.086364999997272,
+        "p95": 17.42940449999999
+      },
+      "intent": {
+        "expression": null,
+        "positive": "简史",
+        "negative": [],
+        "filters": {
+          "category": "",
+          "available": false,
+          "material_type": ""
+        },
+        "unknown": [
+          "简史"
+        ],
+        "preferences": [],
+        "unsupported": [],
+        "core": "简史",
+        "topic_expansions": [],
+        "labels": [],
+        "facet_only": false
+      },
+      "gold_trace": {
+        "CAT-0078": {
+          "accepted": true,
+          "distance": 0.9998585854318109,
+          "score": 5.388632127551955
+        },
+        "CAT-0079": {
+          "accepted": true,
+          "distance": 0.932452857434077,
+          "score": 5.421057917932227
+        },
+        "9787508634158": {
+          "accepted": true,
+          "distance": 0.9538007943475131,
+          "score": 5.410063997374205
+        },
+        "9787508647357": {
+          "accepted": true,
+          "distance": 0.9411776648991121,
+          "score": 5.4157879369736985
+        }
+      }
+    },
+    {
+      "query_id": "Q35",
+      "q": "雕",
+      "category": "模糊歧义",
+      "purpose": "单字系列名线索",
+      "base_intent_id": null,
+      "filters": {},
+      "gold": [
+        "CAT-0011",
+        "CAT-0012"
+      ],
+      "reason": "按题名含雕，不作鸟类科普解释。",
+      "samples_ms": [
+        17.047425999997756,
+        17.45620899999878,
+        17.89060099999773
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "id": "c8406defed5be4b6c81fa547",
+          "isbn": "CAT-0011",
+          "title": "射雕英雄传",
+          "distance": 1.0409567496020957,
+          "relevance_score": 2.22910226136446,
+          "match_reasons": [
+            "书名包含关键词"
+          ]
+        },
+        {
+          "rank": 2,
+          "id": "3988fe195291edadda28b60c",
+          "isbn": "CAT-0012",
+          "title": "神雕侠侣",
+          "distance": 1.0462158569167865,
+          "relevance_score": 2.2263580951839685,
+          "match_reasons": [
+            "书名包含关键词"
+          ]
+        }
+      ],
+      "returned": 2,
+      "metrics": {
+        "recall@1": 0.5,
+        "precision@1": 1.0,
+        "hit@1": 1,
+        "recall@3": 1.0,
+        "precision@3": 0.6666666666666666,
+        "hit@3": 1,
+        "recall@5": 1.0,
+        "precision@5": 0.4,
+        "hit@5": 1,
+        "recall@10": 1.0,
+        "precision@10": 0.2,
+        "hit@10": 1,
+        "mrr@10": 1.0
+      },
+      "gold_ranks": {
+        "CAT-0011": 1,
+        "CAT-0012": 2
+      },
+      "latency_ms": {
+        "n": 3,
+        "mean": 17.46474533333142,
+        "p50": 17.45620899999878,
+        "p95": 17.847161799997835
+      },
+      "intent": {
+        "expression": null,
+        "positive": "雕",
+        "negative": [],
+        "filters": {
+          "category": "",
+          "available": false,
+          "material_type": ""
+        },
+        "unknown": [
+          "雕"
+        ],
+        "preferences": [],
+        "unsupported": [],
+        "core": "雕",
+        "topic_expansions": [],
+        "labels": [],
+        "facet_only": false
+      },
+      "gold_trace": {
+        "CAT-0011": {
+          "accepted": true,
+          "distance": 1.0409567496020957,
+          "score": 2.22910226136446
+        },
+        "CAT-0012": {
+          "accepted": true,
+          "distance": 1.0462158569167865,
+          "score": 2.2263580951839685
+        }
+      }
+    },
+    {
+      "query_id": "Q36",
+      "q": "机器",
+      "category": "模糊歧义",
+      "purpose": "术语与书名片段歧义",
+      "base_intent_id": null,
+      "filters": {},
+      "gold": [
+        "9787532776774",
+        "9787302423287"
+      ],
+      "reason": "按题名含机器理解，不扩展到所有 AI 书。",
+      "samples_ms": [
+        16.791976000000375,
+        17.20734999999962,
+        16.777390999997976
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "id": "c30b14f42245d37796f2f8a9",
+          "isbn": "9787302423287",
+          "title": "机器学习",
+          "distance": 0.9950613393638431,
+          "relevance_score": 5.493046843121729,
+          "match_reasons": [
+            "书名或编号精确匹配",
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 2,
+          "id": "176ba256bf1234157955941e",
+          "isbn": "9787532776774",
+          "title": "我，机器人",
+          "distance": 1.0047262197659808,
+          "relevance_score": 5.492119171457885,
+          "match_reasons": [
+            "书名或编号精确匹配",
+            "主题或简介相关"
+          ]
+        }
+      ],
+      "returned": 2,
+      "metrics": {
+        "recall@1": 0.5,
+        "precision@1": 1.0,
+        "hit@1": 1,
+        "recall@3": 1.0,
+        "precision@3": 0.6666666666666666,
+        "hit@3": 1,
+        "recall@5": 1.0,
+        "precision@5": 0.4,
+        "hit@5": 1,
+        "recall@10": 1.0,
+        "precision@10": 0.2,
+        "hit@10": 1,
+        "mrr@10": 1.0
+      },
+      "gold_ranks": {
+        "9787532776774": 2,
+        "9787302423287": 1
+      },
+      "latency_ms": {
+        "n": 3,
+        "mean": 16.925572333332656,
+        "p50": 16.791976000000375,
+        "p95": 17.165812599999697
+      },
+      "intent": {
+        "expression": null,
+        "positive": "机器",
+        "negative": [],
+        "filters": {
+          "category": "",
+          "available": false,
+          "material_type": ""
+        },
+        "unknown": [
+          "机器"
+        ],
+        "preferences": [],
+        "unsupported": [],
+        "core": "机器",
+        "topic_expansions": [],
+        "labels": [],
+        "facet_only": false
+      },
+      "gold_trace": {
+        "9787532776774": {
+          "accepted": true,
+          "distance": 1.0047262197659808,
+          "score": 5.492119171457885
+        },
+        "9787302423287": {
+          "accepted": true,
+          "distance": 0.9950613393638431,
+          "score": 5.493046843121729
+        }
+      }
+    },
+    {
+      "query_id": "Q37",
+      "q": "有没有海水缸养珊瑚的操作指南？",
+      "category": "无相关结果",
+      "purpose": "缺藏的实用主题",
+      "base_intent_id": null,
+      "filters": {},
+      "gold": [],
+      "reason": "无珊瑚饲养指南，《博物》泛生物不算。",
+      "samples_ms": [
+        19.703744999997497,
+        19.23686800000013,
+        20.429480000000666
+      ],
+      "items": [],
+      "returned": 0,
+      "metrics": {
+        "recall@1": null,
+        "precision@1": null,
+        "hit@1": null,
+        "recall@3": null,
+        "precision@3": null,
+        "hit@3": null,
+        "recall@5": null,
+        "precision@5": null,
+        "hit@5": null,
+        "recall@10": null,
+        "precision@10": null,
+        "hit@10": null,
+        "mrr@10": null
+      },
+      "gold_ranks": {},
+      "latency_ms": {
+        "n": 3,
+        "mean": 19.79003099999943,
+        "p50": 19.703744999997497,
+        "p95": 20.35690650000035
+      },
+      "intent": {
+        "expression": null,
+        "positive": "有没有海水缸养珊瑚的操作指南？",
+        "negative": [],
+        "filters": {
+          "category": "",
+          "available": false,
+          "material_type": ""
+        },
+        "unknown": [
+          "有没有海水缸养珊瑚的操作指南？"
+        ],
+        "preferences": [],
+        "unsupported": [],
+        "core": "海水缸养珊瑚操作指南",
+        "topic_expansions": [],
+        "labels": [],
+        "facet_only": false
+      },
+      "gold_trace": {}
+    },
+    {
+      "query_id": "Q38",
+      "q": "Rust 异步编程入门",
+      "category": "无相关结果",
+      "purpose": "相邻技术干扰",
+      "base_intent_id": null,
+      "filters": {},
+      "gold": [],
+      "reason": "无 Rust 专题，Python 和软件开发期刊均不满足。",
+      "samples_ms": [
+        18.560487999998543,
+        18.117452000002032,
+        18.604418999998984
+      ],
+      "items": [
+        {
+          "rank": 1,
+          "id": "362e0a6f1c565df3e84a7a8d",
+          "isbn": "9787115546081",
+          "title": "Python编程：从入门到实践",
+          "distance": 0.9690104103788919,
+          "relevance_score": 0.6095045678702181,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 2,
+          "id": "f52696c2e9e75b17fbd47db8",
+          "isbn": "9787121407390",
+          "title": "人工智能：一种现代的方法",
+          "distance": 1.1591109662787655,
+          "relevance_score": 0.4474275515227877,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        },
+        {
+          "rank": 3,
+          "id": "72a6a1909553e8684efae455",
+          "isbn": "9787115614025",
+          "title": "动手学深度学习",
+          "distance": 1.0754259712681835,
+          "relevance_score": 0.43634676427052843,
+          "match_reasons": [
+            "主题或简介相关"
+          ]
+        }
+      ],
+      "returned": 3,
+      "metrics": {
+        "recall@1": null,
+        "precision@1": null,
+        "hit@1": null,
+        "recall@3": null,
+        "precision@3": null,
+        "hit@3": null,
+        "recall@5": null,
+        "precision@5": null,
+        "hit@5": null,
+        "recall@10": null,
+        "precision@10": null,
+        "hit@10": null,
+        "mrr@10": null
+      },
+      "gold_ranks": {},
+      "latency_ms": {
+        "n": 3,
+        "mean": 18.427452999999854,
+        "p50": 18.560487999998543,
+        "p95": 18.60002589999894
+      },
+      "intent": {
+        "expression": null,
+        "positive": "Rust 异步编程入门",
+        "negative": [],
+        "filters": {
+          "category": "",
+          "available": false,
+          "material_type": ""
+        },
+        "unknown": [
+          "Rust 异步编程入门"
+        ],
+        "preferences": [],
+        "unsupported": [],
+        "core": "rust异步编程入门",
+        "topic_expansions": [
+          "基础",
+          "初学者"
+        ],
+        "labels": [],
+        "facet_only": false
+      },
+      "gold_trace": {}
+    },
+    {
+      "query_id": "Q39",
+      "q": "红楼梦的法语有声版",
+      "category": "无相关结果",
+      "purpose": "已有题名但版本缺藏",
+      "base_intent_id": null,
+      "filters": {},
+      "gold": [],
+      "reason": "无该语言和载体的馆藏记录。",
+      "samples_ms": [
+        2.376969999996703,
+        2.5536899999991647,
+        2.3692359999998303
+      ],
+      "items": [],
+      "returned": 0,
+      "metrics": {
+        "recall@1": null,
+        "precision@1": null,
+        "hit@1": null,
+        "recall@3": null,
+        "precision@3": null,
+        "hit@3": null,
+        "recall@5": null,
+        "precision@5": null,
+        "hit@5": null,
+        "recall@10": null,
+        "precision@10": null,
+        "hit@10": null,
+        "mrr@10": null
+      },
+      "gold_ranks": {},
+      "latency_ms": {
+        "n": 3,
+        "mean": 2.4332986666652325,
+        "p50": 2.376969999996703,
+        "p95": 2.5360179999989185
+      },
+      "intent": {
+        "expression": {
+          "op": "and",
+          "args": [
+            {
+              "field": "unsupported",
+              "value": "法语"
+            },
+            {
+              "field": "unsupported",
+              "value": "有声版"
+            }
+          ]
+        },
+        "positive": "红楼梦的法语有声版",
+        "negative": [],
+        "filters": {
+          "category": "",
+          "available": false,
+          "material_type": ""
+        },
+        "unknown": [],
+        "preferences": [],
+        "unsupported": [
+          "法语",
+          "有声版"
+        ],
+        "core": "红楼梦法语有声版",
+        "topic_expansions": [],
+        "labels": [],
+        "facet_only": false
+      },
+      "gold_trace": {}
+    },
+    {
+      "query_id": "Q40",
+      "q": "2026年第3期的科幻世界",
+      "category": "无相关结果",
+      "purpose": "已有刊名但期次缺藏",
+      "base_intent_id": null,
+      "filters": {
+        "material_type": "journal"
+      },
+      "gold": [],
+      "reason": "只有前两期。",
+      "samples_ms": [
+        1.534056000000561,
+        1.7979739999987032,
+        1.4575840000006224
+      ],
+      "items": [],
+      "returned": 0,
+      "metrics": {
+        "recall@1": null,
+        "precision@1": null,
+        "hit@1": null,
+        "recall@3": null,
+        "precision@3": null,
+        "hit@3": null,
+        "recall@5": null,
+        "precision@5": null,
+        "hit@5": null,
+        "recall@10": null,
+        "precision@10": null,
+        "hit@10": null,
+        "mrr@10": null
+      },
+      "gold_ranks": {},
+      "latency_ms": {
+        "n": 3,
+        "mean": 1.5965379999999623,
+        "p50": 1.534056000000561,
+        "p95": 1.771582199998889
+      },
+      "intent": {
+        "expression": {
+          "op": "and",
+          "args": [
+            {
+              "field": "issue",
+              "value": [
+                2026,
+                3
+              ]
+            },
+            {
+              "field": "title",
+              "value": "科幻世界"
+            }
+          ]
+        },
+        "positive": "2026年第3期的科幻世界",
+        "negative": [],
+        "filters": {
+          "category": "",
+          "available": false,
+          "material_type": "journal"
+        },
+        "unknown": [],
+        "preferences": [],
+        "unsupported": [],
+        "core": "2026年第3期科幻世界",
+        "topic_expansions": [],
+        "labels": [],
+        "facet_only": false
+      },
+      "gold_trace": {}
+    }
+  ],
+  "comparison": {
+    "S1": {
+      "returned": 104,
+      "gold_items": 48,
+      "gold_fraction": 0.46153846153846156,
+      "exclusions": {
+        "Q29": {
+          "returned": 3,
+          "violations": [
+            "9787532776774",
+            "9787573500610",
+            "9787544291170"
+          ]
+        },
+        "Q30": {
+          "returned": 0,
+          "violations": []
+        }
+      },
+      "exclusion_items": 3,
+      "violations": 3,
+      "violation_rate": 1.0
+    },
+    "C": {
+      "returned": 144,
+      "gold_items": 56,
+      "gold_fraction": 0.3888888888888889,
+      "exclusions": {
+        "Q29": {
+          "returned": 8,
+          "violations": [
+            "9787532776774",
+            "9787121407390",
+            "9787573500610",
+            "9787544291170",
+            "9787508647357",
+            "9787302423287",
+            "9787115461476",
+            "9787115614025"
+          ]
+        },
+        "Q30": {
+          "returned": 2,
+          "violations": [
+            "CAT-0057"
+          ]
+        }
+      },
+      "exclusion_items": 10,
+      "violations": 9,
+      "violation_rate": 0.9
+    },
+    "S2.1": {
+      "returned": 107,
+      "gold_items": 57,
+      "gold_fraction": 0.5327102803738317,
+      "exclusions": {
+        "Q29": {
+          "returned": 1,
+          "violations": []
+        },
+        "Q30": {
+          "returned": 1,
+          "violations": []
+        }
+      },
+      "exclusion_items": 2,
+      "violations": 0,
+      "violation_rate": 0.0
+    }
+  },
+  "source_sha256": {
+    "semantic.py": "0aaa9f9df76c4773dc4a138ae46d0d6d34375f4a8c344dd30000d63c0e649269",
+    "query_logic.py": "daa4880a63c11b4f026515ea9414441cd92095c71617c19b0b17a6e038073237",
+    "retrieval.py": "2e8a8cb185f217b1dedf173007d265f78be54b6f41aab87484f5084b905ed484"
+  }
+}

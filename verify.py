@@ -263,8 +263,10 @@ class SemanticAcceptance(Acceptance):
 
 
  def test_semantic_fantasy_not_scifi_or_sociology(self):
-  rows=ENGINE.search(self.reader,'玄幻小说',top_k=20)['items'];self.assertGreaterEqual(len(rows),4)
-  self.assertTrue(all(b['category_name']=='玄幻小说' for b in rows))
+  rows=ENGINE.search(self.reader,'玄幻小说',top_k=20)['items']
+  expected={b['id'] for b in self.lib.catalog(self.reader) if '玄幻' in b['topics'].split()}
+  self.assertTrue(expected);self.assertEqual({b['id'] for b in rows},expected)
+  self.assertTrue(all(b['category_name']=='幻想小说' and '玄幻' in b['topics'] and '科幻' not in b['topics'] for b in rows))
   self.assertNotIn('乡土中国',[b['title'] for b in rows])
  def test_semantic_empty_genre_does_not_fill(self):
   
@@ -280,16 +282,17 @@ class SemanticAcceptance(Acceptance):
  def test_semantic_exact_title_and_author(self):
   rows=ENGINE.search(self.reader,'斗破苍穹',top_k=10)['items'];self.assertEqual(rows[0]['title'],'斗破苍穹')
   rows=ENGINE.search(self.reader,'金庸的武侠小说',top_k=10)['items'];self.assertTrue(rows)
-  self.assertTrue(all('金庸' in b['authors'] and b['category_name']=='武侠小说' for b in rows))
+  self.assertTrue(all('金庸' in b['authors'] and b['category_name']=='幻想小说' and '武侠' in b['topics'] for b in rows))
  def test_semantic_unknown_query_empty(self):
   self.assertEqual(ENGINE.search(self.reader,'量子纠缠榴莲种植操作手册',top_k=10)['items'],[])
  def test_semantic_negative_genre(self):
   rows=ENGINE.search(self.reader,'玄幻小说，不要科幻',top_k=10)['items'];self.assertTrue(rows)
-  self.assertTrue(all(b['category_name']=='玄幻小说' for b in rows))
+  self.assertTrue(all(b['category_name']=='幻想小说' and '玄幻' in b['topics'] and '科幻' not in b['topics'] for b in rows))
  def test_semantic_colloquial_genre(self):
-  for query,category in [('想看点修仙小说','仙侠小说'),('我想看一些玄幻小说','玄幻小说'),('有玄幻小说吗','玄幻小说'),('有什么悬疑推理的小说','悬疑推理')]:
+  for query,genre in [('想看点修仙小说','修仙'),('我想看一些玄幻小说','玄幻'),('有玄幻小说吗','玄幻'),('有什么悬疑推理的小说','悬疑')]:
    rows=ENGINE.search(self.reader,query,top_k=10)['items'];self.assertTrue(rows,query)
-   self.assertTrue(all(b['category_name']==category for b in rows),query)
+   self.assertTrue(all(genre in b['topics'] for b in rows),query)
+   if genre in ('修仙','玄幻'):self.assertTrue(all(b['category_name']=='幻想小说' for b in rows),query)
  def test_semantic_journal_circulation(self):
   journal=next(b for b in self.lib.catalog(self.admin) if b['material_type']=='journal')
   r=self.new_reader();loan=self.lib.borrow(self.admin,{'book_id':journal['id'],'reader_id':r})

@@ -1,0 +1,23 @@
+{
+  "status": "Agent 初标，尚未经人工审核。生产策略确定后根据 S2.1 可见馆藏独立编写，首次检索前冻结。",
+  "human_reviewed": false,
+  "id_field": "books.isbn",
+  "queries": [
+    {"query_id":"V01","category":"短词","q":"史","filters":{},"gold":["CAT-0078","CAT-0079","9787508634158","9787508647357"],"reason":"题名或作者含史，霍金的书仅计一次。"},
+    {"query_id":"V02","category":"短词","q":"李","filters":{},"gold":["9787115614025","9787115428028"],"reason":"作者李沐、李航，题名无其他命中。"},
+    {"query_id":"V03","category":"短词","q":"学习","filters":{},"gold":["9787115614025","9787115461476","9787302423287","9787115428028"],"reason":"按题名中包含该词浏览，不计泛指学习的简介。"},
+    {"query_id":"V04","category":"精确","q":"9787108000660","filters":{},"gold":["9787108000660"],"reason":"按 ISBN 定位乡土中国。"},
+    {"query_id":"V05","category":"精确","q":"阿加莎·克里斯蒂","filters":{},"gold":["CAT-0055","CAT-0056"],"reason":"作者全名，馆藏两部。"},
+    {"query_id":"V06","category":"条件","q":"作者：顾漫 OR 作者：耳根","filters":{},"gold":["CAT-0065","CAT-0066","CAT-0009"],"reason":"两位作者名下作品的并集。"},
+    {"query_id":"V07","category":"条件","q":"奇幻小说，排除悬疑","filters":{},"gold":["CAT-0017"],"reason":"魔法校园符合，兼具悬疑题材的作品排除。","forbidden_tags":["悬疑","推理","悬疑推理","侦探","破案"]},
+    {"query_id":"V08","category":"条件","q":"顾漫的书，不含都市","filters":{},"gold":["CAT-0066"],"reason":"依据题材标签，保留校园网游故事，排除标有都市的重逢故事。","forbidden_tags":["都市"]},
+    {"query_id":"V09","category":"条件","q":"散文或计算机杂志","filters":{"available":"1","material_type":"journal"},"gold":["JNL-001-2026-01","JNL-001-2026-02","JNL-013-2026-01","JNL-013-2026-02"],"reason":"读者与程序员分别两期，均可借。"},
+    {"query_id":"V10","category":"开放语义","q":"想弄懂乡村里的差序格局和礼治秩序","filters":{},"gold":["9787108000660"],"reason":"简介明确同时讨论乡村、差序格局及礼治。"},
+    {"query_id":"V11","category":"开放语义","q":"暴雪中列车上的乘客各有一套说辞，谁是凶手？","filters":{},"gold":["CAT-0055"],"reason":"暴雪、列车、证词指向同一命案，孤岛背景不符。"},
+    {"query_id":"V12","category":"开放语义","q":"直觉为什么会让人在做决定时出错？","filters":{},"gold":["9787508649347"],"reason":"讨论快速直觉及判断偏差对决策的影响。"},
+    {"query_id":"V13","category":"开放语义","q":"多年后再相见，两个恋人如何化解过去的误会","filters":{},"gold":["CAT-0065"],"reason":"限定重逢与误会，普通恋爱故事不计。"},
+    {"query_id":"V14","category":"缺藏","q":"Go 协程调度与性能分析教程","filters":{},"gold":[],"reason":"无该语言的协程调度专著。"},
+    {"query_id":"V15","category":"缺藏","q":"想学小提琴换把和揉弦","filters":{},"gold":[],"reason":"无对应乐器技法教材。"},
+    {"query_id":"V16","category":"缺藏","q":"读者2025年第8期","filters":{},"gold":[],"reason":"仅有 2026 年前两期。"}
+  ]
+}

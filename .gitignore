@@ -11,3 +11,36 @@ logs/
 .pytest_cache/
 .vscode/
 .idea/
+.vs/
+.env.*
+!.env.example
+.mypy_cache/
+.ruff_cache/
+*.log
+
+# Local databases and sidecars
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+*.db-journal
+*.db-wal
+*.db-shm
+/library-system-data/
+/seekdb/
+
+# Local model weights
+*.safetensors
+*.pt
+*.pth
+**/pytorch_model*.bin
+
+# Machine diagnostics and disposable runs. Keep the frozen reports in Git.
+/env-diagnostics.json
+/verification-local.json
+/evaluation/results/rerun.json
+/evaluation/results/*-rerun.json
+/evaluation/runs/
